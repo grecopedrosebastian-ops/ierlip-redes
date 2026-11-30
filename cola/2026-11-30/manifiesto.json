@@ -1,6 +1,9 @@
 {
   "fecha": "2026-11-30",
-  "aprobacion": null,
+  "aprobacion": {
+    "alcance": "todo",
+    "hora": "2026-11-30T09:23-03:00"
+  },
   "piezas": [
     {
       "id": "reel",
@@ -10,7 +13,7 @@
       ],
       "caption": "⚖️ Pagar el monotributo sin vender: ¿justo o injusto?\nDejaste de vender pero seguís inscripto: la cuota de la categoría A ($49.527,18 desde el 1/8/2026) se paga igual, vendas o no.\nDiez meses sin pagar son $495.272 de deuda, más intereses, y te dan de baja de oficio igual. Si lo das de baja vos, pagás solo el mes de la baja.\nPero antes revisá Ingresos Brutos y tené en cuenta que con la baja se terminan los aportes y la obra social del monotributo.\n¿Te pasó o tenés el monotributo \"quieto\"? Contanos 👇\nGuardalo y mandáselo a quien lo necesite 📌\nEscribinos por WhatsApp: +54 11 4992-2513\n@estudioierlip · estudioierlip.com\n#EstudioIERLIP #Emprendedores #Monotributo #ARCA #Impuestos #Pymes #Contador",
       "hora": "20:00",
-      "estado": "pendiente",
+      "estado": "aprobada",
       "redes": {}
     }
   ],
