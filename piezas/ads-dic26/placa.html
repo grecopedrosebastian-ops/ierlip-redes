@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--deep:#0F1A30;--azul:#1F3A7A;--vio:#892CA0;--cele:#60A5FA;--mostaza:#E9B949;--crema:#F5F1E8;--menta:#3FD0A5}
+html,body{height:100%}
+body{font-family:Inter,sans-serif;background:var(--deep);color:#fff;overflow:hidden;position:relative}
+.bg{position:absolute;inset:0;background:
+  radial-gradient(circle at 85% 10%,rgba(137,44,160,.55),transparent 45%),
+  radial-gradient(circle at 5% 95%,rgba(31,58,122,.9),transparent 50%),var(--deep)}
+.globo{position:absolute;right:-140px;bottom:-140px;width:620px;height:620px;border:3px solid rgba(255,255,255,.06);border-radius:50%}
+.globo::before{content:"";position:absolute;inset:80px;border:3px solid rgba(255,255,255,.05);border-radius:50%}
+.wrap{position:relative;height:100%;display:flex;flex-direction:column;padding:88px 84px}
+.eye{font-weight:800;letter-spacing:.22em;font-size:30px;color:var(--mostaza)}
+h1{font-weight:900;font-size:92px;line-height:1.0;letter-spacing:-.02em;margin-top:26px}
+h1 em{font-style:normal;color:var(--mostaza)}
+.sub{font-size:36px;line-height:1.35;color:#C9CFDB;margin-top:30px;font-weight:500;max-width:860px}
+.sub b{color:#fff}
+.termo{margin-top:44px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:30px 34px}
+.termo .t{font-size:24px;color:#AEB6C6;font-weight:600}
+.barra{height:22px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:16px;overflow:hidden}
+.barra i{display:block;height:100%;width:78%;border-radius:99px;background:linear-gradient(90deg,var(--cele),var(--vio))}
+.fila{display:flex;justify-content:space-between;font-size:24px;margin-top:12px;color:#C9CFDB;font-weight:600}
+.ej{font-size:16px;letter-spacing:.14em;color:#8C95A8;margin-top:12px;font-weight:700}
+.pie{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.cta{display:flex;align-items:center;gap:18px;background:#1FA855;color:#fff;font-weight:800;font-size:34px;padding:24px 36px;border-radius:20px}
+.cta svg{width:42px;height:42px;fill:#fff}
+.num{font-size:26px;color:#C9CFDB;margin-top:10px;font-weight:600}
+.logo{background:#fff;border-radius:18px;padding:14px 22px}
+.logo img{height:64px;display:block}
+.aviso{position:absolute;left:84px;right:84px;bottom:30px;font-size:17px;color:#7E879B}
+/* 9:16 */
+body.v .wrap{padding:280px 72px 400px}
+body.v .eye{font-size:34px}
+body.v h1{font-size:124px;margin-top:34px}
+body.v .sub{font-size:46px;margin-top:40px}
+body.v .termo{margin-top:60px;padding:40px}
+body.v .termo .t,body.v .fila{font-size:30px}
+body.v .barra{height:28px}
+body.v .pie{flex-direction:column;align-items:flex-start;gap:40px}
+body.v .cta{font-size:40px;padding:30px 42px}
+body.v .num{font-size:30px}
+body.v .aviso{left:72px;bottom:320px;font-size:20px}
+</style></head>
+<body>
+<div class="bg"></div><div class="globo"></div>
+<div class="wrap">
+  <div class="eye">MONOTRIBUTO</div>
+  <h1>¿Sabés cuánto te falta para el <em>tope</em>?</h1>
+  <p class="sub">En febrero hay recategorización. Te mostramos <b>todos los meses</b> cuánto facturaste y cuánto margen te queda.</p>
+  <div class="termo">
+    <div class="t">Facturado en los últimos 12 meses</div>
+    <div class="barra"><i></i></div>
+    <div class="fila"><span>78 % del tope</span><span>Margen disponible</span></div>
+    <div class="ej">DATOS DE EJEMPLO</div>
+  </div>
+  <div class="pie">
+    <div>
+      <div class="cta"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2Zm5.8 14.12c-.24.68-1.42 1.32-1.96 1.37-.5.05-.97.23-3.28-.68-2.78-1.1-4.55-3.95-4.69-4.13-.13-.18-1.12-1.49-1.12-2.84s.71-2.02.96-2.29c.25-.28.55-.35.73-.35l.53.01c.17 0 .4-.06.62.48.24.56.8 1.93.87 2.07.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.28.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.21 1.36.28.14.44.11.6-.07.17-.19.69-.8.88-1.08.18-.28.37-.23.62-.14.25.09 1.6.76 1.88.9.28.14.46.21.53.32.07.12.07.68-.17 1.36Z"/></svg>Consultanos por WhatsApp</div>
+      <div class="num">Alta sin cargo · Atendemos online en todo el país</div>
+    </div>
+    <div class="logo"><img src="../../web/assets/ierlip-logo.png" alt="Estudio Integral IERLIP"></div>
+  </div>
+</div>
+<div class="aviso">Datos de ejemplo. Contenido informativo, no reemplaza el asesoramiento profesional.</div>
+<script>if (location.hash === "#v") document.body.classList.add("v");</script>
+</body></html>
