@@ -93,6 +93,12 @@ Cambios hechos el 22 y el 27/10, **solo en la copia local, sin push**:
 - El paquete diario llega con los botones "¿Publico el paquete de hoy?" (o `/publicar todo|placas|reel|nada`). Con el OK, `scripts/publicar.py` lo sube a Instagram (y a Facebook si está `FB_PAGE_ID`) por la API de Meta, cada pieza a su hora. Sin OK antes de las 23:00 no sale nada.
 - Las piezas quedan en la rama `publicar` (`cola/<fecha>/`); el repo tiene que seguir público. Secretos: `META_ACCESS_TOKEN`, `IG_USER_ID`, `FB_PAGE_ID`. Configuración y límites: `docs/publicar-meta.md`. Reemplaza a Metricool (se terminó el plan gratis).
 
+## Informes mensuales y publicidad (desde el 1/12/2026)
+- Servicios: Informe Mensual para monotributistas ($15.000 por mes) e Informe Parcial para RI y empresas ($25.000 por mes, llega el 26). El alta es sin cargo.
+- Dos videos de 1080×1920 con la voz "Franco" de ElevenLabs y su fuente para regenerarlos, en `informes/`.
+- Plan de publicidad de $100.000: Meta del 3 al 16/12 y TikTok "Promocionar". **No se lanzó nada.**
+- Reglas y detalle: `docs/informes-y-publicidad.md`. Nunca datos reales de clientes. Nada se lanza sin el OK de Seba y del estudio.
+
 ## Reglas no negociables
 - No publicar, no programar con publicación automática y no hacer push sin el OK de Seba. Mostrar los cambios antes.
 - Verificar todo dato fiscal en fuentes oficiales. Lo dudoso va a "VERIFICAR ANTES DE PUBLICAR".

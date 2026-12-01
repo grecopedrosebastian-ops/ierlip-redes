@@ -1,0 +1,122 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1240px;background:#fff;font-family:Inter,sans-serif;color:#0f1b33;padding:70px 70px 60px}
+.mont{font-family:Montserrat,sans-serif}
+.navy{color:#14295a}
+header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:4px solid #14295a;padding-bottom:24px}
+header img{width:245px;margin-top:10px}
+.hr{text-align:right}
+.hr .k{font:700 19px Inter;letter-spacing:.2em;color:#60a5fa}
+.hr h1{font:900 46px Montserrat;color:#14295a;margin:6px 0 8px}
+.hr p{font:500 19px Inter;color:#5b6478}.hr p b{color:#5b6478;font-weight:700}
+.cli{margin-top:22px}
+.cli h2{font:900 33px Montserrat;color:#0f1b33}
+.cli p{font:500 19px Inter;color:#5b6478;margin-top:4px}
+h3{font:800 23px Montserrat;color:#14295a;margin:26px 0 12px}
+table{width:100%;border-collapse:collapse}
+th{font:700 15px Inter;letter-spacing:.14em;color:#5b6478;text-align:right;padding:14px 18px;border-bottom:2px solid #e6e8ee}
+th:first-child{text-align:left}
+td{font:700 21px Inter;padding:15px 18px;border-bottom:2px solid #e6e8ee;text-align:right}
+td:first-child{text-align:left}
+.dn{color:#e0464b}.up{color:#14295a}.upg{color:#11804f}
+.small{font:500 18px Inter;color:#5b6478;margin-top:8px}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:22px}
+.box{border:2px solid #e6e8ee;border-radius:16px;padding:22px 24px}
+.box .k{font:700 16px Inter;letter-spacing:.16em;color:#5b6478}
+.box .v{font:900 40px Montserrat;color:#0f1b33;margin:16px 0 10px}
+.box .d{font:500 19px Inter;color:#5b6478}
+.warn{border:3px solid #e0464b;background:#fdecec;border-radius:16px;padding:22px 26px;color:#e0464b}
+.warn .k{font:800 22px Inter;letter-spacing:.1em}
+.warn p{font:600 21px/1.5 Inter;margin-top:6px}
+.info{border:3px solid #60a5fa;background:#ecf4ff;color:#14295a}
+.saldo{display:flex;justify-content:space-between;align-items:center;border:3px solid #e0464b;background:#fdecec;border-radius:16px;padding:20px 26px;margin-top:18px;color:#e0464b;font:600 23px Inter}
+.saldo b{font:800 27px Inter}
+.bar{height:34px;border-radius:999px;background:#e6e8ee;overflow:hidden;margin:14px 0 8px}
+.bar i{display:block;height:100%;width:78%;background:linear-gradient(90deg,#60a5fa,#14295a)}
+.track{border:2px solid #e6e8ee;border-radius:16px;padding:22px 24px 16px}
+.tbar{position:relative;display:flex;height:46px;border-radius:12px;background:#eef1f6;overflow:visible}
+.tbar i{display:block;height:100%;border-right:2px solid #fff}
+.tbar i:first-child{border-radius:12px 0 0 12px}
+.tbar .tope{position:absolute;right:0;top:-10px;bottom:-10px;width:5px;background:#e0464b;border-radius:3px}
+.tlab{display:flex;margin-top:8px}.tlab span{font:700 12px Inter;color:#5b6478;text-align:center}
+.tleg{display:flex;justify-content:space-between;margin-top:10px;font:600 18px Inter;color:#5b6478}.tleg b{color:#14295a}
+.saldo.okb{border-color:#16a36a;background:#e8f7ef;color:#0b7a4b}
+.p2{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:40px;align-items:start}
+.tram{border:2px solid #e6e8ee;border-radius:16px;padding:22px 28px}
+.tram h4,.ctrl h4{font:800 25px Montserrat;color:#14295a;margin-bottom:12px}
+.tr{display:flex;align-items:center;gap:18px;padding:12px 0;border-bottom:2px solid #e6e8ee;font:700 21px Inter}
+.tr .c{color:#11804f;font-size:26px;width:22px}
+.tr span.w{margin-left:auto;font:500 19px Inter;color:#5b6478}
+.ctrl{background:#f4efe7;border-left:7px solid #f2b13c;border-radius:16px;padding:20px 28px}
+.ctrl p{font:500 21px/1.5 Inter;color:#0f1b33}
+.ck{display:flex;align-items:center;gap:16px;font:700 21px Inter;margin:10px 0}
+.ck i{width:20px;height:20px;border:3px solid #14295a;border-radius:5px;display:inline-block}
+.foot{border-top:2px solid #e6e8ee;margin-top:22px;padding-top:18px;font:500 16px/1.6 Inter;color:#5b6478}
+</style></head><body>
+<header><img src="logo/ierlip.png" alt=""><div class="hr"><div class="k">INFORME PARCIAL</div><h1>Noviembre 2026</h1><p><b>Parcial:</b> incluye los movimientos hasta el 25/11/2026. El mes todavía no cerró.</p></div></header>
+<div id="iva">
+ <div class="cli" data-r="cliente"><h2>CLIENTE DE EJEMPLO</h2><p>CUIT 30-00000000-0 · Responsable inscripto</p></div>
+ <h3>El mes</h3>
+ <div data-r="mes"><table>
+  <tr><th></th><th>NOVIEMBRE</th><th>MES ANTERIOR</th><th>VARIACIÓN</th></tr>
+  <tr><td>Ventas</td><td>$ 2.904.000</td><td>$ 2.610.000</td><td class="upg">▲ 11,3 %</td></tr>
+  <tr><td>Compras</td><td>$ 1.815.000</td><td>$ 1.950.000</td><td class="dn">▼ 6,9 %</td></tr>
+ </table><p class="small">14 comprobantes de venta y 22 de compra en el mes.</p></div>
+ <div class="boxes" data-r="acum"><div class="box"><div class="k">VENTAS ACUMULADAS DEL EJERCICIO</div><div class="v">$ 29.450.000</div><div class="d">del 01/01/2026 al 26/11/2026</div></div><div class="box"><div class="k">COMPRAS ACUMULADAS DEL EJERCICIO</div><div class="v">$ 18.720.000</div><div class="d">del 01/01/2026 al 26/11/2026</div></div></div>
+ <h3>IVA ESTIMADO PARCIAL de noviembre 2026 al 25/11/2026</h3>
+ <div class="warn" data-r="aviso"><div class="k">ES UNA ESTIMACIÓN</div><p>No es el importe a pagar: no incluye retenciones, percepciones ni saldos a favor de meses anteriores. El importe final sale de la declaración jurada que preparamos.</p></div>
+ <div data-r="ivatabla"><table style="margin-top:14px">
+  <tr><th>CONCEPTO</th><th>NETO GRAVADO</th><th>IVA</th></tr>
+  <tr><td>Operaciones de ventas</td><td>$ 2.400.000</td><td>$ 504.000</td></tr>
+  <tr><td>Operaciones de compras</td><td>$ 1.500.000</td><td>$ 315.000</td></tr>
+  <tr><td>Total del débito fiscal</td><td></td><td>$ 504.000</td></tr>
+  <tr><td>Total del crédito fiscal</td><td></td><td>$ 315.000</td></tr>
+ </table>
+ <div class="saldo" data-r="saldo"><span>Saldo estimado a pagar</span><b>$ 189.000</b></div></div>
+</div>
+<div id="mono">
+ <div class="cli" data-r="cliente"><h2>CLIENTE DE EJEMPLO</h2><p>CUIT 20-00000000-0 · Monotributo</p></div>
+ <h3>El mes</h3>
+ <div data-r="mes"><table>
+  <tr><th></th><th>NOVIEMBRE</th><th>MES ANTERIOR</th><th>VARIACIÓN</th></tr>
+  <tr><td>Ventas</td><td>$ 760.000</td><td>$ 930.000</td><td class="dn">▼ 18,3 %</td></tr>
+  <tr><td>Compras</td><td>$ 214.500</td><td>$ 198.000</td><td class="up">▲ 8,3 %</td></tr>
+ </table><p class="small">9 comprobantes de venta y 6 de compra en el mes.</p></div>
+ <div class="boxes" data-r="acum"><div class="box"><div class="k">VENTAS ACUMULADAS DEL EJERCICIO</div><div class="v">$ 8.140.000</div><div class="d">del 01/01/2026 al 26/11/2026</div></div><div class="box"><div class="k">VENTAS ÚLTIMOS 12 MESES</div><div class="v">$ 8.700.000</div><div class="d">del 01/12/2025 al 25/11/2026</div></div></div>
+ <h3>SEGUIMIENTO DE VENTAS contra el tope de tu categoría</h3>
+ <div data-r="margen">
+  <div class="track" data-r="track">
+   <div class="tbar"><i style="width:5.000%;background:#9cc3fb"></i><i style="width:5.357%;background:#8bb8fa"></i><i style="width:5.536%;background:#7aaef9"></i><i style="width:5.804%;background:#69a3f8"></i><i style="width:6.161%;background:#5898f6"></i><i style="width:6.339%;background:#478df4"></i><i style="width:6.607%;background:#3a80ee"></i><i style="width:6.786%;background:#3073e3"></i><i style="width:7.143%;background:#2766d6"></i><i style="width:7.857%;background:#1e59c8"></i><i style="width:8.304%;background:#174cb8"></i><i style="width:6.786%;background:#14295a"></i><b class="tope"></b></div>
+   <div class="tlab"><span style="width:5.000%">DIC</span><span style="width:5.357%">ENE</span><span style="width:5.536%">FEB</span><span style="width:5.804%">MAR</span><span style="width:6.161%">ABR</span><span style="width:6.339%">MAY</span><span style="width:6.607%">JUN</span><span style="width:6.786%">JUL</span><span style="width:7.143%">AGO</span><span style="width:7.857%">SEP</span><span style="width:8.304%">OCT</span><span style="width:6.786%">NOV</span></div>
+   <div class="tleg"><span>$ 0</span><span><b>78 %</b> del tope usado</span><span>Tope $ 11.200.000</span></div>
+  </div>
+  <table style="margin-top:10px">
+   <tr><th>CONCEPTO</th><th>IMPORTE</th></tr>
+   <tr><td>Ventas de los últimos 12 meses</td><td>$ 8.700.000</td></tr>
+   <tr><td>Tope de tu categoría (valor de ejemplo)</td><td>$ 11.200.000</td></tr>
+   <tr><td>Promedio mensual de ventas</td><td>$ 725.000</td></tr>
+  </table>
+  <div class="saldo okb" data-r="margenok"><span>Margen disponible hasta el tope</span><b>$ 2.500.000</b></div>
+ </div>
+ <div class="warn info" data-r="recat" style="margin-top:20px"><div class="k">PRÓXIMA RECATEGORIZACIÓN: ENERO 2027</div><p>Se calcula con las ventas de los últimos 12 meses. Si corresponde subir o bajar de categoría, te avisamos y lo hacemos nosotros.</p></div>
+</div>
+<div class="p2">
+ <div class="tram" data-r="tramites"><h4>Trámites del mes</h4>
+  <div id="tiva"><div class="tr" data-r="tr1"><span class="c">✓</span>VEP Autónomos<span class="w">Enviado por WhatsApp</span></div><div class="tr" data-r="tr2"><span class="c">✓</span>IIBB DE ARBA<span class="w">Enviado por WhatsApp</span></div><div class="tr" data-r="tr3"><span class="c">✓</span>DDJJ IVA<span class="w">Enviado por WhatsApp</span></div></div>
+  <div id="tmono"><div class="tr" data-r="tr1"><span class="c">✓</span>VEP Monotributo<span class="w">Enviado por WhatsApp</span></div><div class="tr" data-r="tr2"><span class="c">✓</span>Facturas del mes<span class="w">Controladas</span></div><div class="tr" data-r="tr3"><span class="c">✓</span>Control de tope de categoría<span class="w">Revisado</span></div></div>
+  <p class="small" style="font-size:19px;margin-top:12px">Trámites según planilla del 26/11 09:22.</p></div>
+ <div class="ctrl" data-r="control"><h4>Control de pagos del mes</h4><p>Durante el mes le fuimos enviando los avisos y comprobantes de cada obligación. Le pedimos que verifique haber abonado cada uno de los siguientes conceptos:</p>
+  <div id="civa"><div class="ck" data-r="ck1"><i></i>VEP Autónomos</div><div class="ck" data-r="ck2"><i></i>Ingresos Brutos (ARBA)</div><div class="ck" data-r="ck3"><i></i>IVA</div></div>
+  <div id="cmono"><div class="ck" data-r="ck1"><i></i>Cuota Monotributo (noviembre)</div></div>
+  <p style="font-weight:700">Si alguno quedó pendiente, comuníquese con el estudio y lo regularizamos a la brevedad.</p></div>
+</div>
+<div class="foot">Información de gestión basada en tus comprobantes de ARCA, actualizada al <b>26/11/2026 08:15</b>. Ante cualquier duda, consultanos.<br>Estudio Integral IERLIP · generado el 26/11/2026 09:36</div>
+<script>
+const v=new URLSearchParams(location.search).get('v')||'iva';
+const kill=v==='iva'?['mono','tmono','cmono']:['iva','tiva','civa'];
+kill.forEach(id=>document.getElementById(id).remove());
+window.rects=()=>{const o={};document.querySelectorAll('[data-r]').forEach(e=>{const r=e.getBoundingClientRect();o[e.dataset.r]={x:r.x,y:r.y+scrollY,w:r.width,h:r.height}});o.page={x:0,y:0,w:1240,h:document.body.scrollHeight};return o};
+</script>
+</body></html>

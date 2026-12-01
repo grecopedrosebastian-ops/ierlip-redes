@@ -1,0 +1,143 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A192F;--inst:#0F2B5C;--vio:#7C3AED;--vio2:#892CA0;--cel:#60A5FA;--amb:#f2b13c;--grn:#16a36a;--red:#e0464b}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy)}
+body{font-family:Inter,sans-serif;color:#fff}
+#stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(circle at 85% 12%,rgba(124,58,237,.55),transparent 42%),radial-gradient(circle at 5% 70%,rgba(96,165,250,.35),transparent 45%),var(--navy)}
+.blob{position:absolute;border-radius:50%}
+#top{position:absolute;left:50px;right:50px;top:46px;height:110px;display:flex;align-items:center;justify-content:space-between;z-index:30}
+#top .lg{background:#fff;border-radius:999px;padding:14px 30px;display:flex;align-items:center;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+#top .lg img{height:92px}
+#demo{font:800 24px Montserrat;letter-spacing:.14em;color:var(--navy);background:var(--amb);padding:12px 22px;border-radius:999px;transform:rotate(3deg)}
+#head{position:absolute;left:60px;right:60px;top:200px;height:230px;z-index:20;display:flex;align-items:flex-end}
+.hd{position:absolute;left:0;right:0;bottom:0;font:900 74px/1.08 Montserrat;letter-spacing:-.02em}
+.hd em{font-style:normal;background:var(--vio);padding:0 14px;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hd .c{color:var(--cel)}
+#win{position:absolute;left:20px;top:450px;width:1040px;height:1080px;border-radius:34px;overflow:hidden;background:#fff;box-shadow:0 0 0 8px rgba(255,255,255,.12),0 30px 60px rgba(0,0,0,.45);z-index:10}
+#doc{position:absolute;left:0;top:0;width:1240px;transform-origin:0 0}
+#doc>img{width:1240px;display:block}
+.hlb{position:absolute;border:7px solid var(--vio);border-radius:22px;box-shadow:0 0 0 9999px rgba(10,25,47,0)}
+.okc{position:absolute;width:44px;height:44px;border-radius:50%;background:var(--grn);color:#fff;font:900 30px/44px Inter;text-align:center}
+.tag{position:absolute;font:800 22px Montserrat;color:#fff;background:var(--vio);padding:10px 18px;border-radius:12px;white-space:nowrap}
+.stampd{position:absolute;font:900 30px Montserrat;letter-spacing:.12em;color:var(--red);border:6px solid var(--red);padding:8px 20px;border-radius:14px;background:rgba(255,255,255,.85)}
+canvas.ch{position:absolute;z-index:25}
+#floor{position:absolute;left:0;right:0;top:1590px;bottom:0;background:linear-gradient(180deg,var(--inst),var(--navy));z-index:26;border-top:8px solid var(--vio)}
+#subs{position:absolute;left:60px;right:60px;top:1650px;z-index:40;text-align:center;font:700 46px/1.42 Inter}
+#subs i{font-style:normal;color:rgba(255,255,255,.4)}#subs b{font-weight:700}#subs b.cur{color:var(--amb)}
+#prog{position:absolute;left:0;bottom:0;height:12px;background:linear-gradient(90deg,var(--cel),var(--vio));z-index:50}
+.pill{display:inline-block;font:800 40px Montserrat;padding:14px 30px;border-radius:999px;border:5px solid #fff;margin:0 8px}
+#close{position:absolute;inset:0;z-index:28;background:radial-gradient(circle at 50% 30%,rgba(124,58,237,.6),transparent 55%),var(--navy)}
+#close .card{position:absolute;left:140px;right:140px;top:300px;background:#fff;border-radius:40px;padding:40px;display:flex;justify-content:center;box-shadow:0 14px 0 var(--vio)}
+#close .card img{width:640px}
+#close .l{position:absolute;left:60px;right:60px;text-align:center;font:900 80px/1.1 Montserrat}
+#close .ct{position:absolute;left:60px;right:60px;top:1010px;text-align:center;font:700 38px/1.6 Inter;color:#dfe6ff}
+#close .pal{position:absolute;top:1170px}
+#close .disc{position:absolute;left:80px;right:80px;top:1530px;text-align:center;font:600 28px/1.45 Inter;color:#aab6d6}
+</style></head><body>
+<div id="stage">
+ <div class="blob" style="width:260px;height:260px;background:var(--amb);right:-90px;top:420px;opacity:.9" data-fx="pop" data-t="0.2" data-bob="10"></div>
+ <div class="blob" style="width:150px;height:150px;background:var(--cel);left:-50px;top:1300px;opacity:.9" data-fx="pop" data-t="0.4" data-bob="8"></div>
+ <div id="top"><div class="lg"><img src="logo/ierlip.png"></div><div id="demo">DATOS DE EJEMPLO</div></div>
+ <div id="head"></div>
+ <div id="win"><div id="doc"><img id="docimg"></div></div>
+ <canvas class="ch" id="ch" width="760" height="720"></canvas>
+ <div id="floor"></div>
+ <div id="close"></div>
+ <div id="subs"></div><div id="prog"></div>
+</div>
+<script>
+const V=new URLSearchParams(location.search).get('v')||'iva';
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const oc=p=>1-Math.pow(1-p,3), io=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const ob=p=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)};
+let R,CFG;
+const CHARS={'guy-hero':{n:150,w:760,h:720},'mod-bot':{n:150,w:540,h:540},'mod-lapiz':{n:150,w:540,h:540},'mod-ticket':{n:80,w:540,h:540}};
+const FR={};
+async function loadFrames(){const ps=[];for(const [k,c] of Object.entries(CHARS)){FR[k]=[];for(let i=1;i<=c.n;i++){const im=new Image();im.src=`fr/${k}/${String(i).padStart(3,'0')}.webp`;FR[k].push(im);ps.push(im.decode().catch(()=>0));}}await Promise.all(ps);}
+function frameAt(k,lt){const n=CHARS[k].n,f=Math.floor(lt*15)%(2*n-2);return f<n?f:2*n-2-f;}
+const W=1040,H=1080;
+function cam(r,maxS=1.6,pad=36,bias=true){const s=Math.min(W/(r.w+2*pad),H*(bias?.72:1)/(r.h+2*pad),maxS);return{s,x:W/2-(r.x+r.w/2)*s,y:H*(bias?.40:.5)-(r.y+r.h/2)*s};}
+function lerp(a,b,p){return{s:a.s+(b.s-a.s)*p,x:a.x+(b.x-a.x)*p,y:a.y+(b.y-a.y)*p}}
+const IVA={total:46.6,audio:'iva2.mp3',
+ scenes:[
+  {s:0,e:4.3,head:'No esperamos al <em>vencimiento</em>',ch:'guy-hero',chx:160,chw:760,intro:true},
+  {s:4.3,e:9.1,head:'Tu <em>informe parcial</em>, todos los meses',cam:'top',ch:'mod-ticket',chx:720,chw:360},
+  {s:9.1,e:13.9,head:'Ventas y compras <span class="c">vs. el mes anterior</span>',cam:'mesacum',ch:'mod-ticket',chx:740,chw:330,hl:[['mes',9.6],['acum',11.6]]},
+  {s:13.9,e:22.7,head:'IVA estimado: <em>débito − crédito</em>',cam:'ivazone',ch:'mod-lapiz',chx:760,chw:320,hl:[['ivatabla',15.8],['aviso',17.6],['saldo',19.8]]},
+  {s:22.7,e:31.9,head:'Lo más importante: <em>los trámites</em>',cam:'tramites',ch:'mod-bot',chx:720,chw:360,rows:[26.6,27.6,28.6],wa:29.4},
+  {s:31.9,e:39.0,head:'Vos <em>verificás</em> cada pago',cam:'control',ch:'guy-hero',chx:-30,chw:440,checks:[['ck1',33.0],['ck2',33.7],['ck3',34.4]],pend:35.8},
+  {s:39.0,e:46.6,close:true}],
+ subs:[[0,3.99,'En el Estudio IERLIP no esperamos al vencimiento para contarte cómo venís.'],[4.48,8.78,'Todos los meses te mandamos un informe parcial, armado con tus comprobantes de ARCA.'],[9.30,13.62,'Arriba ves tus ventas y tus compras contra el mes anterior, y lo acumulado del año.'],[14.08,17.24,'Después, el IVA estimado: débito menos crédito.'],[17.75,22.43,'Es una estimación: el importe final sale de la declaración jurada que preparamos nosotros.'],[22.90,26.03,'Y acá está lo más importante: los trámites del mes.'],[26.48,31.58,'Cada VEP y cada declaración te llega por WhatsApp, y queda registrado cuándo te lo mandamos.'],[32.07,35.33,'Con el control de pagos, verificás que pagaste cada obligación.'],[35.68,38.86,'Si alguna quedó pendiente, nos avisás y la regularizamos.'],[39.26,42.22,'Vos tenés el control. Nosotros, el seguimiento.'],[42.70,44.32,'Estudio Integral IERLIP.']],
+ closeT:[39.2,40.6,42.6]};
+const MONO={total:46.5,audio:'mono2.mp3',
+ scenes:[
+  {s:0,e:6.0,head:'¿Cuánto te falta para <em>pasarte de categoría?</em>',ch:'guy-hero',chx:160,chw:760,intro:true},
+  {s:6.0,e:10.4,head:'Tu <em>informe mensual</em> de monotributo',cam:'top',ch:'mod-ticket',chx:720,chw:360},
+  {s:10.4,e:15.4,head:'Lo facturado <span class="c">vs. el tope</span>',cam:'mesacum',ch:'mod-ticket',chx:740,chw:330,hl:[['mes',10.9],['acum',12.6]]},
+  {s:15.4,e:21.7,head:'Cuánto <em>margen</em> te queda',cam:'margenzone',ch:'mod-lapiz',chx:760,chw:320,hl:[['track',15.7],['margenok',16.9],['recat',18.0]],chips:19.2},
+  {s:21.7,e:31.7,head:'Lo más importante: <em>los trámites</em>',cam:'tramites',ch:'mod-bot',chx:720,chw:360,rows:[25.8,27.0,28.2],wa:29.2},
+  {s:31.7,e:38.7,head:'Vos <em>verificás</em> cada pago',cam:'control',ch:'guy-hero',chx:-30,chw:440,checks:[['ck1',33.2]],pend:35.6},
+  {s:38.7,e:46.5,close:true}],
+ subs:[[0,2.70,'¿Sabés cuánto te falta para pasarte de categoría?'],[3.14,5.79,'En el Estudio IERLIP te lo mostramos todos los meses.'],[6.24,10.03,'Te mandamos un informe con lo que facturaste, armado con tus comprobantes de ARCA.'],[10.63,15.08,'Ves lo facturado en el mes y en los últimos doce meses, contra el tope de tu categoría.'],[15.61,21.35,'Y cuánto margen te queda, para llegar a la recategorización sabiendo si subís, bajás o te quedás.'],[21.96,25.07,'Y acá está lo más importante: los trámites del mes.'],[25.58,30.56,'La cuota del monotributo te llega por WhatsApp, y queda registrado cuándo te la mandamos.'],[32.09,34.91,'Con el control de pagos, confirmás que pagaste cada uno.'],[35.39,38.54,'Si alguno quedó pendiente, nos avisás y lo regularizamos.'],[38.91,41.92,'Vos tenés el control. Nosotros, el seguimiento.'],[42.37,44.24,'Estudio Integral IERLIP.']],
+ closeT:[38.9,40.3,42.3]};
+CFG=V==='iva'?IVA:MONO;window.TOTAL=CFG.total;
+function union(...ks){const rs=ks.map(k=>R[k]);const x=Math.min(...rs.map(r=>r.x)),y=Math.min(...rs.map(r=>r.y)),x2=Math.max(...rs.map(r=>r.x+r.w)),y2=Math.max(...rs.map(r=>r.y+r.h));return{x,y,w:x2-x,h:y2-y}}
+let CAMS;
+const doc=document.getElementById('doc'),head=document.getElementById('head'),win=document.getElementById('win'),cv=document.getElementById('ch'),cx=cv.getContext('2d'),subs=document.getElementById('subs'),prog=document.getElementById('prog'),close_=document.getElementById('close'),demo=document.getElementById('demo');
+function setup(){
+ document.getElementById('docimg').src=`rep_${V}.png`;
+ CAMS={top:cam({x:40,y:30,w:1160,h:560},1.6,10),mesacum:cam(union('mes','acum')),ivazone:R.aviso?cam(union('aviso','ivatabla')):null,margenzone:R.margen?cam(union('margen','recat'),1.6,60):null,tramites:cam(R.tramites,1.6,50),control:cam(R.control,1.6,40)};
+ CAMS.full=cam(R.page,2,20,false);
+ // headlines
+ CFG.scenes.forEach((s,i)=>{if(s.head){const d=document.createElement('div');d.className='hd';d.innerHTML=s.head;d.id='hd'+i;head.appendChild(d);}});
+ // highlights & overlays inside doc
+ const add=(cls,r,html='')=>{const e=document.createElement('div');e.className=cls;Object.assign(e.style,{left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px'});e.innerHTML=html;doc.appendChild(e);return e};
+ CFG.scenes.forEach(s=>{
+  s.hlEls=(s.hl||[]).map(([k,t])=>{const r=R[k];return{el:add('hlb',{x:r.x-12,y:r.y-10,w:r.w+24,h:r.h+20}),t,e:s.e}});
+  if(s.rows){s.rowEls=s.rows.map((t,i)=>{const r=R['tr'+(i+1)];return{el:add('hlb',{x:r.x-10,y:r.y-4,w:r.w+20,h:r.h+8}),t,e:s.e}});s.waEl={el:add('tag',{x:R.tramites.x+120,y:R.tramites.y+R.tramites.h-14,w:'auto',h:'auto'},'✓ Enviado y registrado · 26/11 09:22'),t:s.wa,e:s.e};s.waEl.el.style.width='auto';s.waEl.el.style.height='auto';s.waEl.el.style.background='#16a36a'}
+  if(s.checks){s.ckEls=s.checks.map(([k,t])=>{const r=R[k];return{el:add('okc',{x:r.x-12,y:r.y-10,w:44,h:44},'✓'),t,e:s.e}});s.pendEl={el:add('tag',{x:R.control.x+60,y:R.control.y+R.control.h+16,w:'auto',h:'auto'},'¿Alguno pendiente? Lo regularizamos'),t:s.pend,e:s.e};s.pendEl.el.style.width='auto';s.pendEl.el.style.height='auto';s.pendEl.el.style.background='#e0464b'}
+  if(s.chips){const r=R.recat;s.chipEl={el:add('tag',{x:r.x+20,y:r.y+r.h+2,w:'auto',h:'auto'},'↑ Subís &nbsp; ↓ Bajás &nbsp; = Te quedás'),t:s.chips,e:s.e};s.chipEl.el.style.width='auto';s.chipEl.el.style.height='auto';s.chipEl.el.style.fontSize='30px'}
+ });
+ const st=add('stampd',{x:820,y:250,w:'auto',h:'auto'},'DATOS DE EJEMPLO');st.style.width='auto';st.style.height='auto';st.style.transform='rotate(-6deg)';
+ // close
+ close_.innerHTML=`<div class="card"><img src="logo/ierlip.png"></div><div class="l" id="cl1" style="top:640px">Vos tenés <span style="color:var(--amb)">el control.</span></div><div class="l" id="cl2" style="top:760px">Nosotros, <span style="color:var(--cel)">el seguimiento.</span></div><div class="ct" id="cl3">WhatsApp +54 11 4992-2513<br>@estudioierlip · estudioierlip.com</div><img class="pal" src="fr/mod-ticket/040.webp" style="left:60px;width:300px"><img class="pal" src="fr/mod-bot/030.webp" style="left:390px;width:300px"><img class="pal" src="fr/mod-lapiz/020.webp" style="left:720px;width:300px"><div class="disc" id="cl4">Datos de ejemplo. Contenido informativo: no reemplaza el asesoramiento profesional. Personajes y voz hechos con IA.</div>`;
+}
+function pop(el,lt,t0,e,kind='pop'){const p=clamp((lt-t0)/.45);const out=e!==undefined?clamp((lt-(e-0.35))/.3):0;let sc=kind==='pop'?ob(p):1;el.style.opacity=(p>0?1:0)*(1-out);el.style.transform=(el.dataset.base||'')+` scale(${sc})`;}
+window.seek=function(t){
+ const S=CFG.scenes;let i=S.findIndex(s=>t>=s.s&&t<s.e);if(i<0)i=S.length-1;const sc=S[i],lt=t-sc.s;
+ // headlines
+ S.forEach((s,j)=>{const el=document.getElementById('hd'+j);if(!el)return;const p=clamp((t-s.s-0.05)/.5),q=clamp((t-(s.e-0.3))/.3);el.style.opacity=j===i?clamp(p*2)*(1-q):0;el.style.transform=`translateY(${(1-oc(p))*60-q*40}px)`});
+ // window + camera
+ const winIn=S.find(s=>s.cam);const wp=clamp((t-winIn.s)/.6);
+ if(sc.close||sc.intro){win.style.opacity=sc.intro?0:1}else win.style.opacity=1;
+ win.style.transform=`translateY(${(1-ob(wp))*1200}px)`;
+ let c;const camScenes=S.filter(s=>s.cam);
+ const k=camScenes.findIndex(s=>t<s.e);const cs=camScenes[k<0?camScenes.length-1:k];
+ const prev=camScenes[camScenes.indexOf(cs)-1];
+ const target=CAMS[cs.cam];
+ if(prev){const p=io(clamp((t-cs.s)/.9));c=lerp(CAMS[prev.cam],target,p)}else{const p=io(clamp((t-cs.s-0.6)/1.2));c=lerp(CAMS.full,target,p)}
+ doc.style.transform=`translate(${c.x}px,${c.y}px) scale(${c.s})`;
+ // overlays
+ S.forEach(s=>{(s.hlEls||[]).concat(s.rowEls||[],s.ckEls||[],[s.waEl,s.pendEl,s.chipEl].filter(Boolean)).forEach(o=>pop(o.el,t,o.t,o.e))});
+ // character
+ const chS=sc.ch?sc:null;cx.clearRect(0,0,cv.width,cv.height);
+ if(chS){const C=CHARS[chS.ch];const w=chS.chw,h=w*C.h/C.w;cv.width=C.w;cv.height=C.h;const p=clamp((t-chS.s-0.1)/.6),q=clamp((t-(chS.e-0.25))/.3);
+  cv.style.width=w+'px';cv.style.height=h+'px';cv.style.left=chS.chx+'px';cv.style.top=(1600-h+(1-ob(p))*h*0.9+q*h)+'px';
+  const im=FR[chS.ch][frameAt(chS.ch,t-chS.s)];cx.drawImage(im,0,0);cv.style.display='block'}else cv.style.display='none';
+ // close
+ if(sc.close){const p=clamp((t-sc.s)/.5);close_.style.clipPath=`circle(${oc(p)*150}% at 50% 50%)`;close_.style.display='block';
+  const [a,b,d]=CFG.closeT;pop(close_.querySelector('.card'),t,sc.s+.1);pop(document.getElementById('cl1'),t,a);pop(document.getElementById('cl2'),t,b);pop(document.getElementById('cl3'),t,d,undefined,'fade');pop(document.getElementById('cl4'),t,d+1.6,undefined,'fade');close_.querySelectorAll('.pal').forEach((e,i)=>{pop(e,t,sc.s+0.6+i*0.15);e.style.transform+=` translateY(${Math.sin(t*2.4+i)*10}px)`});}
+ else close_.style.display='none';
+ demo.style.opacity=sc.cam?1:0;
+ // blobs
+ document.querySelectorAll('.blob').forEach(b=>{const a=+b.dataset.bob;b.style.transform=`translateY(${Math.sin(t*2)*a}px) scale(${ob(clamp((t-+b.dataset.t)/.5))})`});
+ // subs
+ const cur=CFG.subs.find(s=>t>=s[0]&&t<s[1]+0.25);
+ if(cur){const words=cur[2].split(' ');const p=clamp((t-cur[0])/(cur[1]-cur[0]));const tot=cur[2].length;let acc=0;subs.innerHTML=words.map(w=>{const st=acc/tot;acc+=w.length+1;return p<st?`<i>${w}</i>`:`<b class="${p>=acc/tot?'':'cur'}">${w}</b>`}).join(' ')}else subs.innerHTML='';
+ prog.style.width=(t/CFG.total*100)+'%';
+};
+window.ready=(async()=>{R=await new Promise(r=>{const sc=document.createElement('script');sc.src=`rep_${V}.js`;sc.onload=()=>r(window.REP);document.head.appendChild(sc)});setup();await document.fonts.ready;await loadFrames();await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)));})();
+</script>
+</body></html>
