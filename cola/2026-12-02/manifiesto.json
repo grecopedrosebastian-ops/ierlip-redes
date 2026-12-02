@@ -1,0 +1,38 @@
+{
+  "fecha": "2026-12-02",
+  "aprobacion": {
+    "alcance": "todo",
+    "hora": "2026-12-02T12:18-03:00",
+    "nota": "OK de Seba en el chat"
+  },
+  "piezas": [
+    {
+      "id": "placa1",
+      "tipo": "carrusel",
+      "archivos": [
+        "placa1/1.jpg",
+        "placa1/2.jpg",
+        "placa1/3.jpg",
+        "placa1/4.jpg",
+        "placa1/5.jpg"
+      ],
+      "caption": "🧾 ARCA · Fondo de Asistencia Laboral (FAL)\n\nSi tenés empleados, la DDJJ de diciembre de 2026 es la primera con el FAL:\n1. En diciembre declarás si estás alcanzado (Simplificación Registral → «Datos del Empleador» → «Fondo de Asistencia Laboral»).\n2. Desde el 14/12 validás tu ID FAL: entidad administradora, vehículo y CBU.\n3. Presentás el F.931 con la versión 48 de «Declaración en línea». Vence el 11, 12 y 13 de enero de 2027 según tu CUIT.\n\n¿Ya sabés si tu empresa está alcanzada por el FAL? Contanos 👇\n\nGuardalo y mandáselo a quien lo necesite 📌\nEscribinos por WhatsApp: +54 11 4992-2513\n@estudioierlip · estudioierlip.com\n\n#EstudioIERLIP #FAL #Empleadores #ARCA #Pymes #SeguridadSocial #ModernizacionLaboral",
+      "hora": "12:00",
+      "estado": "aprobada",
+      "redes": {}
+    },
+    {
+      "id": "reel",
+      "tipo": "reel",
+      "archivos": [
+        "reel/reel.mp4"
+      ],
+      "caption": "⚖️ FAL: ¿más burocracia o más previsión?\n\nSi tenés empleados, la DDJJ de diciembre de 2026 es la primera con el Fondo de Asistencia Laboral. En diciembre declarás si estás alcanzado, desde el 14/12 validás tu ID FAL y el F.931 va con la versión 48. Vence el 11, 12 y 13 de enero según tu CUIT.\n\n¿Vos ya validaste tu ID FAL? Contanos 👇\n\nGuardalo y mandáselo a quien lo necesite 📌\nEscribinos por WhatsApp: +54 11 4992-2513\n@estudioierlip · estudioierlip.com\n\n#EstudioIERLIP #Emprendedores #FAL #Empleadores #ARCA #Pymes",
+      "hora": "12:00",
+      "estado": "aprobada",
+      "redes": {}
+    }
+  ],
+  "mensaje_id": null,
+  "recordatorio": true
+}
