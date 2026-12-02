@@ -392,6 +392,18 @@
         "fondo": "crema",
         "portada": "numero"
       }
+    },
+    {
+      "fecha": "2026-12-03",
+      "placa1": {
+        "tema": "Empleadores: vacaciones de verano, aviso con al menos 30 días y por escrito (Ley 27.802, antes 45), del 1/10 al 30/4, días por antigüedad 14/21/28/35, fraccionables en tramos de 7 días, verano cada 3 años; si arrancan el 4/1, avisar a más tardar el 5/12 (mito o realidad)",
+        "fondo": "violeta",
+        "portada": "pregunta"
+      },
+      "reel": {
+        "tema": "Monotributo D de servicios ($84.612,93) de agosto a noviembre sin pagar, al día el 21/12: $338.452 + $23.811 de intereses al 2,75% mensual = $362.263; 33% al año, baja a las 10 cuotas impagas (solo TikTok)",
+        "linea": "Pagar tarde sale caro"
+      }
     }
   ]
 }
