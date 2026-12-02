@@ -1,0 +1,26 @@
+# Manda a Telegram las piezas de una carpeta (output/extra/...). A mano desde Actions. No publica nada.
+name: Enviar piezas sueltas a Telegram
+
+on:
+  workflow_dispatch:
+    inputs:
+      carpeta:
+        description: "Carpeta con las piezas (ej.: output/extra/fal)"
+        required: true
+      titulo:
+        description: "Título del aviso"
+        required: false
+        default: ""
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mandar a Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_THREAD_ID: ${{ secrets.TELEGRAM_THREAD_ID }}
+        run: python3 scripts/enviar-carpeta.py "${{ github.event.inputs.carpeta }}" "${{ github.event.inputs.titulo }}"

@@ -1,0 +1,114 @@
+{
+ "pie": "lo que te diría tu contador",
+ "escenas": [
+  {
+   "tipo": "texto",
+   "gesto": "sorpresa",
+   "lineas": [
+    {
+     "t": "¿Tenés empleados?"
+    },
+    {
+     "t": "Llegó el *FAL*",
+     "tam": "xl",
+     "hl": true
+    }
+   ],
+   "mano": "— y vence en enero",
+   "voz": "¿Tenés empleados? Llegó un trámite nuevo y vence en enero."
+  },
+  {
+   "tipo": "texto",
+   "gesto": "explica",
+   "lineas": [
+    {
+     "t": "Fondo de",
+     "peso": 3,
+     "tam": "md"
+    },
+    {
+     "t": "Asistencia Laboral",
+     "color": "vio"
+    },
+    {
+     "t": "desde diciembre",
+     "hl": true
+    }
+   ],
+   "voz": "Es el Fondo de Asistencia Laboral: la declaración de diciembre es la primera que lo incluye."
+  },
+  {
+   "tipo": "barras"
+  },
+  {
+   "tipo": "ticket",
+   "arriba": "Para empleadores · *FAL*",
+   "titulo": "Lo que tenés que hacer",
+   "filas": [
+    [
+     "Declarar encuadre",
+     "en diciembre"
+    ],
+    [
+     "Validar ID FAL",
+     "desde 14/12"
+    ],
+    [
+     "F.931",
+     "versión 48",
+     "sub"
+    ]
+   ],
+   "total": [
+    "Vence",
+    "11 al 13/1"
+   ],
+   "nota": "Fuente: ARCA, aviso del 01/12/2026.",
+   "voz": "En diciembre declarás si estás alcanzado. Desde el catorce validás tu ID FAL. Y el formulario novecientos treinta y uno va con la versión cuarenta y ocho."
+  },
+  {
+   "tipo": "cifra",
+   "gesto": "sorpresa",
+   "numero": "11, 12 y 13",
+   "texto": "de enero vence la *primera DDJJ*",
+   "mano": "según tu CUIT",
+   "voz": "Vence el once, doce y trece de enero, según tu CUIT."
+  },
+  {
+   "tipo": "lista",
+   "gesto": "advierte",
+   "titulo": "Ojo",
+   "bajada": "revisá antes de liquidar:",
+   "items": [
+    "Si estás alcanzado",
+    "Tu ID FAL",
+    "La versión 48"
+   ],
+   "marca": "check",
+   "voz": "Ojo: revisá que tu ID FAL tenga bien la entidad, el vehículo y la CBU."
+  },
+  {
+   "tipo": "texto",
+   "gesto": "señala",
+   "centro": true,
+   "lineas": [
+    {
+     "t": "¿Más burocracia"
+    },
+    {
+     "t": "o más previsión?",
+     "hl": true
+    }
+   ],
+   "voz": "¿Vos qué decís: más burocracia o más previsión?"
+  },
+  {
+   "tipo": "cierre",
+   "gesto": "pulgar",
+   "arriba": "El FAL,",
+   "abajo": "sin sustos.",
+   "boton": "Lo revisamos con vos",
+   "voz": "Escribinos por WhatsApp y lo dejamos listo."
+  }
+ ]
+}

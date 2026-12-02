@@ -1,0 +1,38 @@
+{
+  "template": "placa-papel",
+  "tema": "azul",
+  "out": "output/extra/fal/carrusel/placa",
+  "slides": [
+    {
+      "variant": "numero",
+      "eyebrow": "empleadores · FAL",
+      "numero": "dic. 2026",
+      "titulo": "Fondo de Asistencia Laboral: *cómo se declara*",
+      "bajada": "lo importante, sin vueltas"
+    },
+    {
+      "variant": "items",
+      "eyebrow": "paso a paso",
+      "titulo": "Lo que tenés que hacer en *3 pasos*",
+      "items": [
+        {"t": "Declarás si estás alcanzado", "d": "En diciembre: Simplificación Registral, «Datos del Empleador», opción «Fondo de Asistencia Laboral»."},
+        {"t": "Validás tu ID FAL", "d": "Desde el 14/12, en el mismo servicio: entidad administradora, vehículo y CBU que elegiste."},
+        {"t": "Presentás el F.931 versión 48", "d": "La DDJJ del período devengado diciembre de 2026, en «Declaración en línea»."}
+      ]
+    },
+    {
+      "variant": "versus",
+      "eyebrow": "mito o realidad",
+      "titulo": "¿Lo resuelvo *en enero*?",
+      "mito": "El FAL se mira recién cuando vence el F.931 en enero.",
+      "realidad": "El encuadre se declara en diciembre, antes de presentar la DDJJ."
+    },
+    {
+      "variant": "tip",
+      "eyebrow": "las fechas",
+      "titulo": "Vence el *11, 12 y 13* de enero",
+      "texto": "Según la terminación de CUIT. Es la DDJJ de diciembre de 2026, la primera con el FAL. Revisá el ID FAL antes de liquidar."
+    },
+    {"variant": "cierre"}
+  ]
+}
