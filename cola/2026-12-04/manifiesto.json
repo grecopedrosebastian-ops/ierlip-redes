@@ -1,0 +1,18 @@
+{
+  "fecha": "2026-12-04",
+  "aprobacion": null,
+  "piezas": [
+    {
+      "id": "reel",
+      "tipo": "reel",
+      "archivos": [
+        "reel/reel.mp4"
+      ],
+      "caption": "🐷 ¿Team alcancía o team golpe en diciembre?\nEn diciembre cada empleado cuesta un sueldo y medio: con 4 empleados de $1.000.000 bruto, pagás $4.000.000 de sueldos + $2.000.000 de aguinaldo.\nLa salida: separar unos $333.333 por mes durante 6 meses. El aguinaldo vence el 18/12.\nPero ojo: encima van las cargas sociales, y si hubo aumento se calcula con el sueldo más alto del semestre.\n¿Vos lo separás todos los meses o lo pagás de un saque? Contanos 👇\nGuardalo y mandáselo a quien lo necesite 📌\nEscribinos por WhatsApp: +54 11 4992-2513\n@estudioierlip · estudioierlip.com\n#EstudioIERLIP #Emprendedores #Pymes #Aguinaldo #Empleadores #Sueldos #ContadorPublico",
+      "hora": "18:00",
+      "estado": "pendiente",
+      "redes": {}
+    }
+  ],
+  "mensaje_id": null
+}
