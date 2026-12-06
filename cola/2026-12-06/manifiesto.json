@@ -1,0 +1,18 @@
+{
+  "fecha": "2026-12-06",
+  "aprobacion": null,
+  "piezas": [
+    {
+      "id": "reel",
+      "tipo": "reel",
+      "archivos": [
+        "reel/reel.mp4"
+      ],
+      "caption": "🤔 ¿Impuesto o cobertura?\nArrancás a vender $500.000 por mes y la cuota de la categoría A ($49.527,18) se lleva casi el 10%.\nPero solo $5.585,77 son impuesto (1,1% de lo que vendés): $18.246,86 van a tu jubilación y $25.694,55 a tu obra social.\nOjo: la cuota es fija, se paga aunque ese mes no vendas, y los Ingresos Brutos dependen de tu provincia.\n¿Sabías en qué se iba tu cuota? Contanos 👇\nGuardalo y mandáselo a quien lo necesite 📌\nEscribinos por WhatsApp: +54 11 4992-2513\n@estudioierlip · estudioierlip.com\n#EstudioIERLIP #Emprendedores #Monotributo #PrimerosPasos #ARCA #Emprendimiento",
+      "hora": "18:00",
+      "estado": "pendiente",
+      "redes": {}
+    }
+  ],
+  "mensaje_id": null
+}
