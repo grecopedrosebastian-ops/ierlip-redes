@@ -14,5 +14,6 @@
       "redes": {}
     }
   ],
-  "mensaje_id": null
+  "mensaje_id": 1023,
+  "recordatorio": false
 }
