@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Arma un reel "Lo que te diría tu contador" de punta a punta: voz → música a medida → mezcla → video.
 # Uso: bash scripts/reel-explicado.sh <reel.json> <salida.mp4>
-# La voz sale de ElevenLabs (ELEVENLABS_API_KEY y ELEVENLABS_VOICE_ID); si falla o no hay clave, usa la voz gratis
+# La voz es Franco de ElevenLabs (ELEVENLABS_API_KEY); si falla o no hay clave, usa la voz gratis
 # es-AR-TomasNeural (edge-tts) para que el reel salga igual. Los archivos intermedios quedan junto a la salida.
 set -euo pipefail
 PY="${PYTHON:-python3}"   # en Windows: PYTHON=python bash scripts/reel-explicado.sh ...

@@ -2,7 +2,7 @@
 
 Uso:  python scripts/voz-reel.py reel.json carpeta_salida [voz=eleven | eleven:<voice_id> | es-AR-TomasNeural] [velocidad=+6%]
 reel.json: la pieza del template ({"escenas": [{"tipo", "voz", ...}]}); también acepta [[inicio, duración, "texto"], ...].
-Voz: "eleven" usa ElevenLabs (ELEVENLABS_API_KEY y ELEVENLABS_VOICE_ID del entorno o de .env, que no se versiona);
+Voz: "eleven" usa Franco de ElevenLabs (ELEVENLABS_API_KEY del entorno o de .env, que no se versiona);
 cualquier otro nombre es una voz de edge-tts (gratis, sin clave), que sirve de respaldo.
 Cada escena dura su base (DUR, igual que en el template) o lo que tarda la voz en decir su frase (+0,6 s), lo que sea
 mayor: la voz va a ritmo natural y es el video el que se acomoda. Deja en la carpeta:
@@ -32,8 +32,12 @@ def leer(path):
                          capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
 
-def eleven(texto, path):
-    """ElevenLabs: voz = "eleven" (usa ELEVENLABS_VOICE_ID) o "eleven:<voice_id>". La clave va en .env, nunca en el código."""
+FRANCO = "jbWMqMKDKL7X0v1DXTHH"
+# Indicaciones de tono de eleven_v4 según la escena (no se leen en voz alta).
+TONO = {"cierre": "[confident]", "ticket": "[curious]", "lista": "[curious]"}
+
+def eleven(texto, path, tono):
+    """ElevenLabs: voz = "eleven" (Franco) o "eleven:<voice_id>". La clave va en .env, nunca en el código."""
     import urllib.request
     clave = os.environ.get("ELEVENLABS_API_KEY")
     if not clave and os.path.exists(".env"):
@@ -41,11 +45,11 @@ def eleven(texto, path):
             k, _, v = linea.strip().partition("=")
             os.environ.setdefault(k, v.strip().strip('"'))
         clave = os.environ.get("ELEVENLABS_API_KEY")
-    voz_id = VOZ.partition(":")[2] or os.environ.get("ELEVENLABS_VOICE_ID")
-    if not clave or not voz_id:
-        sys.exit("Falta ELEVENLABS_API_KEY o ELEVENLABS_VOICE_ID en .env")
-    cuerpo = json.dumps({"text": texto, "model_id": "eleven_multilingual_v2",
-                         "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "speed": 1.05}}).encode()
+    voz_id = VOZ.partition(":")[2] or FRANCO
+    if not clave:
+        sys.exit("Falta ELEVENLABS_API_KEY en .env")
+    cuerpo = json.dumps({"text": f"{tono} {texto}", "model_id": "eleven_v4",
+                         "voice_settings": {"stability": 0.5, "similarity_boost": 0.8}}).encode()
     req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{voz_id}?output_format=mp3_44100_128",
                                  data=cuerpo, headers={"xi-api-key": clave, "Content-Type": "application/json"})
     with urllib.request.urlopen(req) as r, open(path, "wb") as f:
@@ -58,7 +62,8 @@ async def generar():
             frases.append(np.zeros(0, np.float32)); continue
         p = os.path.join(carpeta, f"frase-{i + 1}.mp3")
         if VOZ.startswith("eleven"):
-            eleven(texto, p)
+            tipo = pieza["escenas"][i].get("tipo") if pieza else None
+            eleven(texto, p, TONO.get(tipo, "[excited]" if i == 0 else "[playful]"))
         else:
             await edge_tts.Communicate(texto, VOZ, rate=VEL).save(p)
         s = leer(p)
