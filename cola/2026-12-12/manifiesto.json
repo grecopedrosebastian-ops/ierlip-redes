@@ -1,6 +1,9 @@
 {
   "fecha": "2026-12-12",
-  "aprobacion": null,
+  "aprobacion": {
+    "alcance": "todo",
+    "hora": "2026-12-12T11:43-03:00"
+  },
   "piezas": [
     {
       "id": "placa1",
@@ -14,7 +17,7 @@
       ],
       "caption": "🎄 ARCA · El IVA de diciembre se adelanta al 23/12\n\nARCA (RG 5934/2026) adelantó al miércoles 23/12 los vencimientos que caían el 24 y el 29/12.\nSi tu CUIT termina en 8 o 9: la DDJJ y el pago del IVA de noviembre vencen el 23/12.\nLo mismo para micro y pequeñas empresas con el IVA diferido de septiembre y para la actividad agropecuaria.\nDespués del 23, ya es pagar tarde, con intereses.\n\n¿Tu CUIT termina en 8 o 9? Contanos si ya lo tenías agendado 👇\n\nGuardalo y mandáselo a quien lo necesite 📌\nEscribinos por WhatsApp: +54 11 4992-2513\n@estudioierlip · estudioierlip.com\n\n#EstudioIERLIP #ARCA #IVA #Vencimientos #Pymes #Emprendedores #Impuestos",
       "hora": "11:00",
-      "estado": "pendiente",
+      "estado": "aprobada",
       "redes": {}
     }
   ],
