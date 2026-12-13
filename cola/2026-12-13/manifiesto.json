@@ -1,6 +1,9 @@
 {
   "fecha": "2026-12-13",
-  "aprobacion": null,
+  "aprobacion": {
+    "alcance": "todo",
+    "hora": "2026-12-13T12:13-03:00"
+  },
   "piezas": [
     {
       "id": "reel",
@@ -10,7 +13,7 @@
       ],
       "caption": "💸 ¿Vos te pagás aguinaldo como monotributista? ¿Sí o no?\nSi querés lo mismo que un sueldo de $1.000.000 (13 sueldos al año) y te tomás un mes de vacaciones, tenés que facturar unos $1.243.000 por mes: un 24% más, contando la cuota de la categoría B.\nPero la cuenta todavía no suma los días que te enfermás ni Ingresos Brutos si lo pagás aparte, y en febrero se actualizan los valores de las categorías.\n¿Ya le sumás el aguinaldo a tu precio o todavía no? Contanos 👇\nGuardalo y mandáselo a quien lo necesite 📌\nEscribinos por WhatsApp: +54 11 4992-2513\n@estudioierlip · estudioierlip.com\n#EstudioIERLIP #Emprendedores #Monotributo #Aguinaldo #Freelance #PrecioJusto #Contador",
       "hora": "18:00",
-      "estado": "pendiente",
+      "estado": "aprobada",
       "redes": {}
     }
   ],
