@@ -1,0 +1,18 @@
+{
+  "fecha": "2026-12-16",
+  "aprobacion": null,
+  "piezas": [
+    {
+      "id": "reel",
+      "tipo": "reel",
+      "archivos": [
+        "reel/reel.mp4"
+      ],
+      "caption": "🍱 Viandas desde casa: ¿garpa o no garpa?\n\nEjemplo con valores redondos: 300 viandas por mes a $7.000 son $2.100.000. Menos ingredientes, envases, envíos y el monotributo D, te queda $1.027.435: unos $3.425 por vianda.\nPero esa cuenta no incluye tus horas, el gas y la luz de tu casa, la habilitación para vender comida ni Ingresos Brutos. Y con más de 364 viandas por mes pasás a la categoría E.\n\n¿Vos a cuánto venderías la vianda para que garpe? Contanos 👇\n\nGuardalo y mandáselo a quien lo necesite 📌\nEscribinos por WhatsApp: +54 11 4992-2513\n@estudioierlip · estudioierlip.com\n\n#EstudioIERLIP #Emprendedores #Monotributo #Viandas #EmprendimientoDesdeCasa #NegocioDesdeCasa",
+      "hora": "18:00",
+      "estado": "pendiente",
+      "redes": {}
+    }
+  ],
+  "mensaje_id": null
+}
