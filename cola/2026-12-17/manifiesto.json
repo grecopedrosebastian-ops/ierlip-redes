@@ -1,0 +1,21 @@
+{
+  "fecha": "2026-12-17",
+  "aprobacion": null,
+  "piezas": [
+    {
+      "id": "placa1",
+      "tipo": "carrusel",
+      "archivos": [
+        "placa1/1.jpg",
+        "placa1/2.jpg",
+        "placa1/3.jpg",
+        "placa1/4.jpg"
+      ],
+      "caption": "🏠 ARCA · Certificado de ingresos para casas particulares\n\nDesde el 16/12, el personal de casas particulares registrado puede sacar su Certificado Digital de Ingresos Laborales en la web de ARCA, con clave fiscal.\nMuestra todos sus trabajos registrados, vigentes o no, de los últimos 6 meses, y trae un QR para que el banco, el organismo o la inmobiliaria verifique que es válido.\nSi sos empleador: el certificado sale con lo que figura en el Registro de Casas Particulares. Si la relación no está registrada, ese trabajo no aparece.\n\n¿Alguna vez te pidieron un recibo de sueldo para alquilar y no lo tenías? Contanos 👇\n\nGuardalo y mandáselo a quien lo necesite 📌\nEscribinos por WhatsApp: +54 11 4992-2513\n@estudioierlip · estudioierlip.com\n\n#EstudioIERLIP #ARCA #CasasParticulares #EmpleadasDomesticas #Empleadores #Alquiler #Impuestos",
+      "hora": "12:00",
+      "estado": "pendiente",
+      "redes": {}
+    }
+  ],
+  "mensaje_id": null
+}
