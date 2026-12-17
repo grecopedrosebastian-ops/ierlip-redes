@@ -47,6 +47,10 @@ ART = dt.timezone(dt.timedelta(hours=-3))
 CIERRE = dt.time(23, 0)          # lo que no se aprueba hasta esta hora, no sale
 PEDIDO = dt.time(9, 0)           # a esta hora llegan los botones para autorizar (antes de las 11:30)
 RECORDATORIO = dt.time(15, 0)    # si sigue sin OK, se vuelven a mandar los botones
+# Desde el 17/12/2026 (pedido de Seba): si a esta hora no hubo respuesta, se publica todo igual.
+# Con "nada" en los botones (o /publicar nada) no sale nada. PUBLICAR_AUTO=0 lo apaga.
+AUTO = dt.time(18, 0)
+AUTO_ACTIVO = os.environ.get("PUBLICAR_AUTO", "1").strip() not in ("0", "")
 ESPACIO = dt.timedelta(minutes=3)  # entre una publicación y otra
 PRUEBA = os.environ.get("PUBLICAR_PRUEBA", "").strip() not in ("", "0")
 NOMBRES = {"placa1": "Carrusel", "placa2": "Carrusel 2", "reel": "Reel"}
@@ -520,6 +524,12 @@ def correr(fecha, presupuesto_min=330):
             return
         t = ahora()
         cierre = dt.datetime.combine(dt.date.fromisoformat(fecha), CIERRE, ART)
+        auto = dt.datetime.combine(dt.date.fromisoformat(fecha), AUTO, ART)
+        if not m.get("aprobacion") and AUTO_ACTIVO and auto <= t < cierre:
+            tg.texto(f"⏰ No hubo respuesta para el paquete del {fecha}: lo publico igual, como acordamos.")
+            registrar(d, m, "todo")
+            if falta_meta:
+                continue  # avisa arriba que faltan los secretos
         if not m.get("aprobacion") and t >= cierre:
             for p in m["piezas"]:
                 p["estado"] = "vencida" if p["estado"] == "pendiente" else p["estado"]

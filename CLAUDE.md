@@ -90,7 +90,7 @@ Cambios hechos el 22 y el 27/10, **solo en la copia local, sin push**:
 - Reemplaza a `arca-diario.yml` y a `historia-animada.yml`, que quedaron sin cron (se pueden correr a mano). El Instagram de ARCA no se lee de forma automática: se usan las fuentes oficiales. Nunca copiar textos, imágenes ni logo de ARCA.
 
 ## Publicación automática (`.github/workflows/publicar.yml`, desde el 18/11)
-- El paquete diario llega con los botones "¿Publico el paquete de hoy?" (o `/publicar todo|placas|reel|nada`). Con el OK, `scripts/publicar.py` lo sube a Instagram (y a Facebook si está `FB_PAGE_ID`) por la API de Meta, cada pieza a su hora. Sin OK antes de las 23:00 no sale nada.
+- El paquete diario llega con los botones "¿Publico el paquete de hoy?" (o `/publicar todo|placas|reel|nada`). Con el OK, `scripts/publicar.py` lo sube a Instagram (y a Facebook si está `FB_PAGE_ID`) por la API de Meta, cada pieza a su hora. **Desde el 17/12 (pedido de Seba): si a las 18:00 no respondió, se publica todo igual**; solo "nada" frena la publicación (`PUBLICAR_AUTO=0` lo apaga). Los reels van también a TikTok por Metricool (tarea local `ierlip-tiktok-metricool`), salvo los descartados.
 - Las piezas quedan en la rama `publicar` (`cola/<fecha>/`); el repo tiene que seguir público. Secretos: `META_ACCESS_TOKEN`, `IG_USER_ID`, `FB_PAGE_ID`. Configuración y límites: `docs/publicar-meta.md`. Reemplaza a Metricool (se terminó el plan gratis).
 
 ## Informes mensuales y publicidad (desde el 1/12/2026)

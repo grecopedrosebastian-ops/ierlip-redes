@@ -57,3 +57,17 @@ Ya no se usa para el feed. Queda como respaldo para piezas institucionales (anun
 
 ## Retirado
 Violeta saturado con amarillo y lila pastel con fotos (estilo Canva viejo): no usar más, porque desordena la grilla.
+
+## D · Línea animada → carrusel con movimiento (aprobado por Seba el 8/12/2026)
+- **Qué es:** un carrusel de 1:1 en el que cada placa es un video de 5 s. Una línea punteada cruza todas las placas y un ícono 3D viaja en la punta. Al deslizar, el ícono sale por la derecha y entra por la izquierda en la placa siguiente.
+- **Lo que no cambia, porque es el hilo:** la línea punteada (azul tinta `#1F2A6B`, con rulos), la cuadrícula de 36 px y la tipografía Inter 900 con letter-spacing −0,045 em.
+- **Lo que cambia en cada placa:**
+  - el ícono que viaja, que lleva el tema de la placa y entra con un giro y un pop en el borde;
+  - el fondo, que alterna crema `#F7F3E8`, lila claro `#ECEFFC` y mostaza claro `#FCF1D6`, fundido en el borde. La portada y el cierre van en crema.
+- **Movimiento:** la línea se dibuja de punta a punta; los textos suben de a uno; los resaltados (lila `#C9D3FF` y mostaza `#F2C14E`) se pintan de izquierda a derecha; el número de la placa entra con rebote.
+- **Sonido:** cada movimiento tiene su efecto. Hay una base lo-fi en loop, igual en todas las placas, para que suene continuo. Los efectos están en `assets/sfx/` (trazo, pop, swish, tecleo, ding, cambio y base), generados una vez con ElevenLabs: se reutilizan, no se regeneran. Al subir el carrusel no hay que sumarle música de Instagram.
+- **Íconos:** son 3D estilo arcilla, azul tinta con detalles mostaza, generados con ElevenLabs (Seedream 5.5). Se piden de a 6 por imagen para gastar poco y se recortan con `scripts/recortar-iconos.py`. Biblioteca en `assets/iconos-3d/`:
+  - documento-lupa, facturas, velocímetro, campana, calendario, chat;
+  - persona-alta, persona-baja, checklist, maletín, cronómetro, edificio.
+  - Antes de generar uno nuevo, se reutiliza lo que hay.
+- **Archivos:** plantilla `piezas/prueba-estilos/carrusel-linea-animado.html`; render con `node piezas/prueba-estilos/carrusel-video.mjs <plantilla> <salida> 7 5 30 --sfx assets/sfx` (saca `placa-N.mp4`). Para revisar sin renderizar todo: `--cuadros 0.4,2.5,4.9`.

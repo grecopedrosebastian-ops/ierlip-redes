@@ -10,6 +10,9 @@ on:
     # Se arma la NOCHE ANTERIOR: 22:07 UTC = 19:07 en Buenos Aires. GitHub atrasa los cron hasta 9 horas, así que
     # igual queda listo antes de la mañana; los botones para autorizar salen a las 9:00 (scripts/publicar.py).
     - cron: "7 22 * * *"
+    # Respaldo (desde el 17/12): GitHub atrasó o salteó corridas. Si el paquete ya está armado, no hace nada.
+    - cron: "37 4 * * *"
+    - cron: "7 11 * * *"
   workflow_dispatch:
 
 concurrency:
@@ -36,7 +39,26 @@ jobs:
         with:
           node-version: 22
 
+      # Fecha del paquete: si corre después del mediodía, es para mañana; si corre a la mañana (atrasado), para hoy.
+      # Desde el 17/12: si el de hoy no se armó (la corrida de anoche salió tarde o falló) y son antes de las 17, va el de
+      # hoy. Si el paquete de esa fecha ya está en la cola (corrida repetida), no se arma de nuevo.
+      - name: Fecha del paquete
+        run: |
+          hoy="$(TZ=America/Argentina/Buenos_Aires date +%F)"; hora="$(TZ=America/Argentina/Buenos_Aires date +%H)"
+          manana="$(TZ=America/Argentina/Buenos_Aires date -d tomorrow +%F)"
+          git fetch -q --depth=1 origin publicar || true
+          existe() { git cat-file -e "origin/publicar:cola/$1/manifiesto.json" 2>/dev/null; }
+          if [ "$hora" -lt 12 ]; then f="$hoy"
+          elif [ "$hora" -lt 17 ] && ! existe "$hoy"; then f="$hoy"
+          else f="$manana"; fi
+          if [ "${{ github.event_name }}" = "schedule" ] && existe "$f"; then
+            echo "El paquete del $f ya está armado: no hago nada."; echo "SALTAR=1" >> "$GITHUB_ENV"
+          fi
+          echo "FECHA_PAQUETE=$f" >> "$GITHUB_ENV"
+          echo "Paquete para el $f"
+
       - name: Preparar render (Playwright, fuentes, ffmpeg y voz)
+        if: env.SALTAR != '1'
         run: |
           npm ci
           # Los servidores de Ubuntu a veces no responden (DNS): se reintenta hasta 3 veces.
@@ -47,14 +69,8 @@ jobs:
           done
           pip install -q numpy scipy pillow edge-tts
 
-      # Fecha del paquete: si corre después del mediodía, es para mañana; si corre a la mañana (atrasado), para hoy.
-      - name: Fecha del paquete
-        run: |
-          f="$(python3 -c "import datetime as d;t=d.datetime.now(d.timezone(d.timedelta(hours=-3)));print((t.date()+d.timedelta(days=1 if t.hour>=12 else 0)).isoformat())")"
-          echo "FECHA_PAQUETE=$f" >> "$GITHUB_ENV"
-          echo "Paquete para el $f"
-
       - name: Preparar la clave de Claude
+        if: env.SALTAR != '1'
         env:
           CLAVE: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
@@ -65,6 +81,7 @@ jobs:
 
       # Claude elige los temas, verifica y escribe. NO recibe los secretos de Telegram.
       - name: Claude arma el paquete
+        if: env.SALTAR != '1'
         uses: anthropics/claude-code-action@v1
         env:
           TELEGRAM_BOT_TOKEN: ""
@@ -81,6 +98,7 @@ jobs:
             --allowedTools "Skill,Bash,Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
 
       - name: Renderizar las placas
+        if: env.SALTAR != '1'
         run: |
           for p in placa1 placa2; do
             if [ -f "bot/salida/$p/spec.json" ]; then node scripts/render.mjs "bot/salida/$p/spec.json"; fi
@@ -88,17 +106,19 @@ jobs:
 
       # Voz de ElevenLabs (si falla, la voz gratis de respaldo), música a medida y video.
       - name: Armar el reel con voz
-        if: hashFiles('bot/salida/reel/explicado.json') != ''
+        if: env.SALTAR != '1' && hashFiles('bot/salida/reel/explicado.json') != ''
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
         run: bash scripts/reel-explicado.sh bot/salida/reel/explicado.json bot/salida/reel/reel.mp4
 
       - name: Mandar por Telegram
+        if: env.SALTAR != '1'
         run: python3 scripts/bot/telegram_bot.py paquete
 
       # Deja las piezas en la rama publicar y manda los botones "¿Publico?". Sin el OK de Seba no sale nada.
       - name: Preparar la publicación (espera tu OK)
+        if: env.SALTAR != '1'
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -39,6 +39,11 @@ El tema no puede repetir los de los últimos 30 días.
 - **Carrusel:** si hay una novedad fuerte (opción "actualidad", abajo), va esa; si no, uno de "servicio". Va en `placa1/`.
 - **Actualidad:** una novedad de ARCA de los últimos 3 días que no esté en `arca-vistas.json`. Buscala y elegila con los pasos 2 y 3 de `.claude/skills/arca-diario/SKILL.md`. Si no hay ninguna útil, usá una novedad de ARBA o AGIP, o el próximo vencimiento importante (de 3 a 10 días).
 - **Servicio:** algo que el contribuyente busca y guarda. Las ideas salen de `docs/referentes.md`: la pregunta frecuente al estilo de las guías de ARCA ("¿Pagaste dos veces…?", "¿Vas a inscribirte…?"), mito o realidad, cómo hacer un trámite paso a paso, el error típico, o un dato del mes (feriados, cierres bancarios). Rotá el público: monotributo, autónomos, empleadores, pymes e Ingresos Brutos.
+- **Carrusel "línea animada" (desde el 8/12, aprobado por Seba):** el carrusel de servicio del **sábado** va en el
+  formato D de `docs/estilos.md`: placas en video con un ícono 3D que viaja y sonido en cada movimiento. Para elegir el
+  tema, un proceso en pasos sirve mejor que una noticia: cómo funciona un trámite, qué controlamos, las paradas del año.
+  Por ahora `publicar.py` no sube carruseles con video, así que ese día dejá el texto y los textos de cada placa en
+  `placa1/` y anotá en `needs_review` "Carrusel animado: lo renderiza Claude a pedido". Seba lo sube a mano.
 - **Reel "Lo que te diría tu contador":** el caso con números de la línea del día (tabla de arriba). Todo el detalle está
   en `reel-explicado.md`, en esta misma carpeta: leelo entero (su tabla de líneas quedó como lista de ideas).
 - **Reel solo para TikTok (los jueves):** ver la sección 7.
