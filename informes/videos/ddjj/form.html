@@ -1,0 +1,129 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Formularios RECREADOS con datos ficticios. Sin logos oficiales. */
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1240px;background:#fff;font-family:Inter,Arial,sans-serif;color:#111;padding:50px 34px 60px}
+.f{display:none}.f.on{display:block}
+table{width:100%;border-collapse:collapse}
+td,th{font-size:27px;padding:10px 12px;border:1.5px solid #9aa0a6}
+th{background:#e9ecef;font-weight:700;text-align:left}
+.r{text-align:right;white-space:nowrap}.b{font-weight:800}
+.dark{background:#1b1b1b;color:#fff;font-weight:700}
+.gray{background:#6b6f74;color:#fff;font-weight:700}
+.sec{font-size:24px;font-weight:700;margin:26px 0 8px;border-bottom:2px solid #333;padding-bottom:4px}
+.org{font:800 26px Montserrat;color:#333;text-align:right;line-height:1.2}
+.org small{display:block;font:600 16px Inter;color:#666}
+.ttl{font:900 34px Montserrat;line-height:1.15}
+.sub{font:700 26px Montserrat}
+.lab{color:#555;font-weight:600}
+.big{font:900 40px Montserrat}
+.box{border:2px solid #555;padding:18px 22px;margin-top:22px}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 40px;font-size:27px}
+.kv div b{font-weight:800}
+.fine{font-size:16px;color:#555;margin-top:30px;line-height:1.4}
+.neg{color:#0a7a3a}
+.cmt td,.cmt th{font-size:23px;padding:10px 8px}
+</style></head><body>
+
+<!-- ============ AGIP (CABA, contribuyente local) ============ -->
+<div class="f" id="agip">
+ <div style="display:flex;justify-content:space-between;align-items:flex-start">
+  <div><div class="ttl">IMPUESTO SOBRE LOS<br>INGRESOS BRUTOS</div><div class="sub">CONTRIBUYENTES LOCALES · CABA</div></div>
+  <div class="org">Ciudad de Buenos Aires<small>Declaración jurada mensual</small></div>
+ </div>
+ <table style="margin-top:22px" data-r="encabezado">
+  <tr><td class="dark" colspan="2">Declaración Jurada · Original</td><td class="dark r" colspan="2">MODELO</td></tr>
+  <tr><td data-r="periodo"><span class="lab">Período:</span> <b>10 - 2026</b></td><td data-r="venc" colspan="2"><span class="lab">Fecha venc.:</span> <b>13/11/2026</b></td><td><span class="lab">Fecha pago:</span> 13/11/2026</td></tr>
+  <tr><td colspan="2"><span class="lab">Razón social:</span> <b>COMERCIO EJEMPLO SRL</b></td><td><span class="lab">CUIT:</span> 30-00000000-0</td><td data-r="isib"><span class="lab">N° ISIB:</span> 0000000-00</td></tr>
+  <tr><td colspan="4"><span class="lab">Situación IVA:</span> Responsable Inscripto</td></tr>
+ </table>
+ <div class="sec">RUBRO I · DETERMINACIÓN DEL ANTICIPO</div>
+ <table data-r="rubro1">
+  <tr><th>Actividad</th><th>Descripción</th><th class="r" data-r="alic">Alícuota</th><th class="r" data-r="base">Base imponible</th><th class="r" data-r="det">Impuesto determinado</th></tr>
+  <tr><td>477xxx</td><td>Venta al por menor (ejemplo)</td><td class="r">3,00 %</td><td class="r">$ 2.400.000,00</td><td class="r">$ 72.000,00</td></tr>
+  <tr><td></td><td class="b">Totales</td><td></td><td class="r b">$ 2.400.000,00</td><td class="r b">$ 72.000,00</td></tr>
+ </table>
+ <div class="sec">RUBRO II · DETERMINACIÓN DEL SALDO</div>
+ <table data-r="rubro2">
+  <tr><td class="gray r" style="width:62%">ANTICIPO DETERMINADO SEGÚN RUBRO I</td><td class="r">$ 72.000,00</td></tr>
+  <tr data-r="ret"><td class="r">Retenciones</td><td class="r">$ 18.500,00</td></tr>
+  <tr data-r="perc"><td class="r">Percepciones</td><td class="r">$ 9.200,00</td></tr>
+  <tr><td class="r">Pagos a cuenta</td><td class="r">$ 0,00</td></tr>
+  <tr data-r="safavor"><td class="r">Saldos a favor</td><td class="r">$ 0,00</td></tr>
+  <tr data-r="subdgr"><td class="gray r">SUBTOTAL A FAVOR DGR</td><td class="r b">$ 44.300,00</td></tr>
+  <tr data-r="subcont"><td class="gray r">SUBTOTAL A FAVOR DEL CONTRIBUYENTE</td><td class="r">$ 0,00</td></tr>
+ </table>
+ <div class="sec">SALDO RESULTANTE</div>
+ <table data-r="saldo">
+  <tr><td class="r" style="width:62%">Saldo del impuesto que se ingresa</td><td class="r">$ 44.300,00</td></tr>
+  <tr><td class="r">Intereses</td><td class="r">$ 0,00</td></tr>
+  <tr data-r="total"><td class="dark">TOTAL A PAGAR</td><td class="dark r big" style="font-size:30px">$ 44.300,00</td></tr>
+ </table>
+ <p class="fine">Formulario recreado con datos ficticios para explicar cómo se lee. No es un comprobante real.</p>
+</div>
+
+<!-- ============ ARBA (Provincia de Buenos Aires) ============ -->
+<div class="f" id="arba">
+ <div style="display:flex;justify-content:space-between;align-items:flex-start">
+  <div><div class="sub" style="color:#444">Impuesto sobre los Ingresos Brutos</div><div class="ttl">Anticipo Impuesto IIBB</div><div class="sub" style="color:#444">Comprobante Declaración Jurada</div></div>
+  <div class="org">Provincia de Buenos Aires<small>Declaración jurada mensual</small></div>
+ </div>
+ <div class="box"><div class="kv"><div><span class="lab">C.U.I.T.:</span> <b>30-00000000-0</b></div><div><span class="lab">Razón social:</span> <b>COMERCIO EJEMPLO SRL</b></div></div></div>
+ <div class="box" data-r="encabezado"><div class="kv">
+  <div><span class="lab">Nro. comprobante:</span> <b>000000000</b></div><div data-r="periodo"><span class="lab">Período:</span> <b>10/2026</b></div>
+  <div data-r="tipo"><span class="lab">Tipo DJ:</span> <b>Original</b></div><div><span class="lab">Rectificativa:</span> —</div>
+  <div><span class="lab">Estado:</span> <b>Cerrada</b></div><div data-r="venc"><span class="lab">Fecha de vencimiento:</span> <b>19/11/2026</b></div>
+ </div></div>
+ <div class="sec">Ingreso/s por actividad/es</div>
+ <table data-r="actividad">
+  <tr><th>Código de actividad</th><th class="r">Ingresos declarados</th><th class="r">Alícuota</th><th class="r">Impuesto determinado</th></tr>
+  <tr><td>477xxx</td><td class="r">$ 3.000.000,00</td><td class="r">3,50</td><td class="r">$ 105.000,00</td></tr>
+  <tr><td class="b" colspan="3">Total impuesto determinado / mínimo</td><td class="r b">$ 105.000,00</td></tr>
+ </table>
+ <div class="sec">Deducciones</div>
+ <table data-r="deducciones">
+  <tr><th>Deducciones de los agentes</th><th class="r">Importe</th></tr>
+  <tr><td>Retenciones</td><td class="r">$ 0,00</td></tr>
+  <tr><td>Retenciones banco</td><td class="r">$ 21.000,00</td></tr>
+  <tr><td>Percepciones</td><td class="r">$ 35.000,00</td></tr>
+  <tr><td>Percepciones aduaneras</td><td class="r">$ 0,00</td></tr>
+  <tr><td class="b">Total de deducciones computadas para el período</td><td class="r b">$ 56.000,00</td></tr>
+ </table>
+ <div class="sec">Datos adicionales</div>
+ <table data-r="saldos">
+  <tr data-r="saldodj"><td class="b">Saldo de la DJ <span style="font-weight:500">(impuesto − deducciones)</span></td><td class="r b">$ 49.000,00</td></tr>
+  <tr data-r="anterior"><td class="b">Saldo a favor anterior</td><td class="r">$ 12.000,00</td></tr>
+  <tr data-r="cierre"><td class="dark">Saldo acumulado al cierre</td><td class="dark r" style="font-size:28px">$ 37.000,00</td></tr>
+ </table>
+ <p class="fine">Formulario recreado con datos ficticios para explicar cómo se lee. No es un comprobante real.</p>
+</div>
+
+<!-- ============ CONVENIO MULTILATERAL (CM03) ============ -->
+<div class="f" id="cm">
+ <div style="text-align:center;margin-top:10px">
+  <div class="org" style="text-align:center;margin-bottom:24px">Convenio Multilateral<small>Declaración jurada mensual</small></div>
+  <div class="ttl" style="font-size:40px">IMPUESTO SOBRE LOS INGRESOS BRUTOS</div>
+  <div class="sub" style="font-size:30px">CONVENIO MULTILATERAL<br>DJ MENSUAL · CM03</div>
+ </div>
+ <div class="box" data-r="encabezado"><div class="kv">
+  <div><span class="lab">CUIT:</span> <b>30-00000000-0</b></div><div><span class="lab">N° Verificador:</span> 00000</div>
+  <div><span class="lab">Razón social:</span> <b>COMERCIO EJEMPLO SRL</b></div><div><span class="lab">N° Formulario:</span> 0000</div>
+  <div data-r="anticipo"><span class="lab">Anticipo:</span> <b>202610</b></div><div data-r="secuencia"><span class="lab">Secuencia:</span> <b>Original</b></div>
+ </div></div>
+ <div class="sec">Jurisdicciones incluidas</div>
+ <table data-r="tabla" class="cmt">
+  <tr><th>Jurisdicción</th><th class="r" data-r="cdet">Impuesto<br>determinado</th><th class="r" data-r="crest">Valores<br>restan</th><th class="r">Valores<br>suman</th><th class="r" data-r="cfav">A favor<br>contrib.</th><th class="r" data-r="cpag">A pagar</th></tr>
+  <tr data-r="fila1"><td>CABA</td><td class="r">$ 60.000,00</td><td class="r">$ 15.000,00</td><td class="r">$ 0,00</td><td class="r">$ 0,00</td><td class="r b">$ 45.000,00</td></tr>
+  <tr data-r="fila2"><td>BUENOS AIRES</td><td class="r">$ 40.000,00</td><td class="r">$ 52.000,00</td><td class="r">$ 0,00</td><td class="r b neg">$ 12.000,00</td><td class="r">$ 0,00</td></tr>
+  <tr><td class="b">TOTALES</td><td class="r b">$ 100.000,00</td><td class="r b">$ 67.000,00</td><td class="r b">$ 0,00</td><td class="r b">$ 12.000,00</td><td class="r b">$ 45.000,00</td></tr>
+ </table>
+ <div data-r="total" style="text-align:right;margin-top:22px" class="big">Total a pagar: $ 45.000,00</div>
+ <p class="fine">Formulario recreado con datos ficticios para explicar cómo se lee. No es un comprobante real.</p>
+</div>
+
+<script>
+const V=new URLSearchParams(location.search).get('v')||'agip';
+document.getElementById(V).classList.add('on');
+window.rects=()=>{const o={};document.querySelectorAll('#'+V+' [data-r]').forEach(e=>{const r=e.getBoundingClientRect();o[e.dataset.r]={x:Math.round(r.x),y:Math.round(r.y+scrollY),w:Math.round(r.width),h:Math.round(r.height)}});o.page={x:0,y:0,w:1240,h:document.body.scrollHeight};return o};
+</script></body></html>

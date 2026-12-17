@@ -1,0 +1,97 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Video "cómo leer tu DDJJ" (AGIP / ARBA / Convenio). Mismo formato que informes/videos/fuente/video.html.
+   ?v=agip|arba|cm · usa doc_<v>.png + doc_<v>.js (rects) + cfg_<v>.js (escenas y subtítulos) */
+:root{--navy:#0A192F;--inst:#0F2B5C;--vio:#7C3AED;--cel:#60A5FA;--amb:#f2b13c;--grn:#16a36a;--red:#e0464b}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy)}
+body{font-family:Inter,sans-serif;color:#fff}
+#stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(circle at 85% 12%,rgba(124,58,237,.55),transparent 42%),radial-gradient(circle at 5% 70%,rgba(96,165,250,.35),transparent 45%),var(--navy)}
+.blob{position:absolute;border-radius:50%}
+#top{position:absolute;left:50px;right:50px;top:46px;height:110px;display:flex;align-items:center;justify-content:space-between;z-index:30}
+#top .lg{background:#fff;border-radius:999px;padding:14px 30px;display:flex;align-items:center;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+#top .lg img{height:92px}
+#demo{font:800 24px Montserrat;letter-spacing:.14em;color:var(--navy);background:var(--amb);padding:12px 22px;border-radius:999px;transform:rotate(3deg)}
+#head{position:absolute;left:60px;right:60px;top:200px;height:230px;z-index:20}
+.hd{position:absolute;left:0;right:0;bottom:0;font:900 74px/1.08 Montserrat;letter-spacing:-.02em}
+.hd em{font-style:normal;background:var(--vio);padding:0 14px;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hd .c{color:var(--cel)}
+#win{position:absolute;left:20px;top:450px;width:1040px;height:1080px;border-radius:34px;overflow:hidden;background:#fff;box-shadow:0 0 0 8px rgba(255,255,255,.12),0 30px 60px rgba(0,0,0,.45);z-index:10}
+#doc{position:absolute;left:0;top:0;width:1240px;transform-origin:0 0}
+#doc>img{width:1240px;display:block}
+.hlb{position:absolute;border:7px solid var(--vio);border-radius:18px;background:rgba(124,58,237,.08)}
+.stampd{position:absolute;font:900 30px Montserrat;letter-spacing:.12em;color:var(--red);border:6px solid var(--red);padding:8px 20px;border-radius:14px;background:rgba(255,255,255,.85);white-space:nowrap}
+canvas.ch{position:absolute;z-index:25}
+#floor{position:absolute;left:0;right:0;top:1590px;bottom:0;background:linear-gradient(180deg,var(--inst),var(--navy));z-index:26;border-top:8px solid var(--vio)}
+#subs{position:absolute;left:60px;right:60px;top:1650px;z-index:40;text-align:center;font:700 46px/1.42 Inter}
+#subs i{font-style:normal;color:rgba(255,255,255,.4)}#subs b{font-weight:700}#subs b.cur{color:var(--amb)}
+#prog{position:absolute;left:0;bottom:0;height:12px;background:linear-gradient(90deg,var(--cel),var(--vio));z-index:50}
+#close{position:absolute;inset:0;z-index:28;background:radial-gradient(circle at 50% 30%,rgba(124,58,237,.6),transparent 55%),var(--navy)}
+#close .card{position:absolute;left:140px;right:140px;top:300px;background:#fff;border-radius:40px;padding:40px;display:flex;justify-content:center;box-shadow:0 14px 0 var(--vio)}
+#close .card img{width:640px}
+#close .l{position:absolute;left:60px;right:60px;text-align:center;font:900 80px/1.1 Montserrat}
+#close .ct{position:absolute;left:60px;right:60px;top:1010px;text-align:center;font:700 38px/1.6 Inter;color:#dfe6ff}
+#close .disc{position:absolute;left:80px;right:80px;top:1540px;text-align:center;font:600 28px/1.45 Inter;color:#aab6d6}
+#close canvas{position:absolute;left:190px;top:1130px;width:700px}
+</style></head><body>
+<div id="stage">
+ <div class="blob" style="width:260px;height:260px;background:var(--amb);right:-90px;top:420px;opacity:.9" data-t="0.2" data-bob="10"></div>
+ <div class="blob" style="width:150px;height:150px;background:var(--cel);left:-50px;top:1300px;opacity:.9" data-t="0.4" data-bob="8"></div>
+ <div id="top"><div class="lg"><img src="ierlip.png"></div><div id="demo">DATOS DE EJEMPLO</div></div>
+ <div id="head"></div>
+ <div id="win"><div id="doc"><img id="docimg"></div></div>
+ <canvas class="ch" id="ch"></canvas>
+ <div id="floor"></div>
+ <div id="close"><div class="card"><img src="ierlip.png"></div><div class="l" id="cl1" style="top:640px">Vos tenés <span style="color:var(--amb)">el control.</span></div><div class="l" id="cl2" style="top:760px">Nosotros, <span style="color:var(--cel)">el seguimiento.</span></div><div class="ct" id="cl3">WhatsApp +54 11 4992-2513<br>@estudioierlip · estudioierlip.com</div><canvas id="clch"></canvas><div class="disc" id="cl4">Datos de ejemplo. Formulario recreado. Contenido informativo: no reemplaza el asesoramiento profesional. Personaje y voz hechos con IA.</div></div>
+ <div id="subs"></div><div id="prog"></div>
+</div>
+<script>
+const V=new URLSearchParams(location.search).get('v')||'agip';
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const oc=p=>1-Math.pow(1-p,3), io=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const ob=p=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)};
+const FRDIR='../../../piezas/ads-ri/fr/', NF=240, CW=1120, CH=720;
+const FR={};
+async function loadFrames(){const ps=[];for(const k of ['RI-1','RI-2','RI-3','RI-4']){FR[k]=[];for(let i=1;i<=NF;i+=2){const im=new Image();im.src=`${FRDIR}${k}/${String(i).padStart(3,'0')}.webp`;FR[k].push(im);ps.push(im.decode().catch(()=>0));}}await Promise.all(ps);}
+function frameAt(k,lt){const n=FR[k].length,f=Math.floor(lt*12)%(2*n-2);return FR[k][f<n?f:2*n-2-f];}
+const W=1040,H=1080;let R,CFG,CAMS={};
+function cam(r,maxS=1.6,pad=30){const s=Math.min(W/(r.w+2*pad),H*.62/(r.h+2*pad),maxS);let x=W/2-(r.x+r.w/2)*s;x=Math.min(0,Math.max(W-1240*s,x));return{s,x,y:H*.38-(r.y+r.h/2)*s};}
+function lerp(a,b,p){return{s:a.s+(b.s-a.s)*p,x:a.x+(b.x-a.x)*p,y:a.y+(b.y-a.y)*p}}
+function union(ks){const rs=ks.map(k=>R[k]);const x=Math.min(...rs.map(r=>r.x)),y=Math.min(...rs.map(r=>r.y)),x2=Math.max(...rs.map(r=>r.x+r.w)),y2=Math.max(...rs.map(r=>r.y+r.h));return{x,y,w:x2-x,h:y2-y}}
+const doc=document.getElementById('doc'),head=document.getElementById('head'),win=document.getElementById('win'),cv=document.getElementById('ch'),cx=cv.getContext('2d'),subs=document.getElementById('subs'),prog=document.getElementById('prog'),close_=document.getElementById('close'),demo=document.getElementById('demo'),clc=document.getElementById('clch');
+cv.width=CW;cv.height=CH;clc.width=CW;clc.height=CH;
+function setup(){
+ document.getElementById('docimg').src=`doc_${V}.png`;
+ CAMS.full={s:Math.min(W/1240,H/R.page.h),x:0,y:0};CAMS.full.x=(W-1240*CAMS.full.s)/2;
+ CFG.scenes.forEach((s,i)=>{if(s.cam)CAMS['c'+i]=cam(union(s.cam));if(s.head){const d=document.createElement('div');d.className='hd';d.innerHTML=s.head;d.id='hd'+i;head.appendChild(d);}
+  s.hlEls=(s.hl||[]).map(([k,t])=>{const r=R[k];const e=document.createElement('div');e.className='hlb';Object.assign(e.style,{left:(r.x-12)+'px',top:(r.y-8)+'px',width:(r.w+24)+'px',height:(r.h+16)+'px'});doc.appendChild(e);return{el:e,t,e2:s.e}})});
+ const st=document.createElement('div');st.className='stampd';st.textContent='DATOS DE EJEMPLO';Object.assign(st.style,{left:'760px',top:'40px',transform:'rotate(-6deg)'});doc.appendChild(st);
+}
+function pop(el,t,t0,e){const p=clamp((t-t0)/.45);const out=e!==undefined?clamp((t-(e-0.35))/.3):0;el.style.opacity=(p>0?1:0)*(1-out);el.style.transform=`scale(${ob(p)})`;}
+window.seek=function(t){
+ const S=CFG.scenes;let i=S.findIndex(s=>t>=s.s&&t<s.e);if(i<0)i=S.length-1;const sc=S[i];
+ S.forEach((s,j)=>{const el=document.getElementById('hd'+j);if(!el)return;const p=clamp((t-s.s-0.05)/.5),q=clamp((t-(s.e-0.3))/.3);el.style.opacity=j===i?clamp(p*2)*(1-q):0;el.style.transform=`translateY(${(1-oc(p))*60-q*40}px)`});
+ const camIdx=S.map((s,j)=>s.cam?j:-1).filter(j=>j>=0);const first=S[camIdx[0]];
+ win.style.opacity=sc.intro?0:1;win.style.transform=`translateY(${(1-ob(clamp((t-first.s)/.6)))*1200}px)`;
+ let k=camIdx.find(j=>t<S[j].e);if(k===undefined)k=camIdx[camIdx.length-1];const pk=camIdx[camIdx.indexOf(k)-1];
+ const c=pk!==undefined?lerp(CAMS['c'+pk],CAMS['c'+k],io(clamp((t-S[k].s)/.9))):lerp(CAMS.full,CAMS['c'+k],io(clamp((t-S[k].s-0.6)/1.2)));
+ doc.style.transform=`translate(${c.x}px,${c.y}px) scale(${c.s})`;
+ S.forEach(s=>s.hlEls.forEach(o=>pop(o.el,t,o.t,o.e2)));
+ // personaje
+ if(sc.ch&&!sc.close){const w=sc.intro?980:440,h=w*CH/CW,x=sc.intro?50:640;const p=clamp((t-sc.s-0.1)/.6),q=clamp((t-(sc.e-0.25))/.3);
+  cv.style.width=w+'px';cv.style.left=x+'px';cv.style.top=(1600-h+(1-ob(p))*h*0.9+q*h)+'px';cx.clearRect(0,0,CW,CH);cx.drawImage(frameAt(sc.ch,t-sc.s),0,0,CW,CH);cv.style.display='block'}else cv.style.display='none';
+ if(sc.close){const p=clamp((t-sc.s)/.5);close_.style.clipPath=`circle(${oc(p)*150}% at 50% 50%)`;close_.style.display='block';
+  const [a,b,d]=CFG.closeT;pop(close_.querySelector('.card'),t,sc.s+.1);pop(document.getElementById('cl1'),t,a);pop(document.getElementById('cl2'),t,b);pop(document.getElementById('cl3'),t,d);pop(document.getElementById('cl4'),t,d+1.2);
+  const g=clc.getContext('2d');g.clearRect(0,0,CW,CH);g.drawImage(frameAt('RI-4',t-sc.s),0,0,CW,CH);pop(clc,t,sc.s+0.5);}
+ else close_.style.display='none';
+ demo.style.opacity=sc.cam?1:0;
+ document.querySelectorAll('.blob').forEach(b=>{b.style.transform=`translateY(${Math.sin(t*2)*+b.dataset.bob}px) scale(${ob(clamp((t-+b.dataset.t)/.5))})`});
+ const cur=CFG.subs.find(s=>t>=s[0]&&t<s[1]+0.25);
+ if(cur){const words=cur[2].split(' ');const p=clamp((t-cur[0])/(cur[1]-cur[0]));const tot=cur[2].length;let acc=0;subs.innerHTML=words.map(w=>{const st=acc/tot;acc+=w.length+1;return p<st?`<i>${w}</i>`:`<b class="${p>=acc/tot?'':'cur'}">${w}</b>`}).join(' ')}else subs.innerHTML='';
+ prog.style.width=(t/CFG.total*100)+'%';
+};
+const load=src=>new Promise(r=>{const s=document.createElement('script');s.src=src;s.onload=r;document.head.appendChild(s)});
+window.ready=(async()=>{await load(`doc_${V}.js`);await load(`cfg_${V}.js`);R=window.REP;CFG=window.CFG;window.TOTAL=CFG.total;setup();await document.fonts.ready;await loadFrames();await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)));})();
+</script>
+</body></html>

@@ -22,3 +22,5 @@ están hechas sobre el estudio real.
 
 Para sumar tomas: pedilas en Gemini con "video vertical 9:16, realista, luz fría azulada, sin texto, sin logos, sin audio"
 y guardalas acá con un nombre que diga qué se ve. Nunca fotos con datos reales (pantallas de bancos, clientes, cámaras).
+| firma-sello.mp4 | mano que firma un formulario y lo sella (Gemini, 10 s) | trámite, "paso", presentación |
+| notebook-planilla.mp4 | notebook con planilla y gráficos, mano en el mouse, café (Gemini, 10 s) | dato, barra, números |

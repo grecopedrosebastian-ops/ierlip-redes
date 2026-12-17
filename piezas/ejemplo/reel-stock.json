@@ -6,15 +6,15 @@
    "dur": 3.2,
    "tag": "Monotributo",
    "titulo": "¿Facturaste|*más* este|año?",
-   "toma": "contador-escritorio-estudio",
-   "desde": 0
+   "toma": "contador-escritorio-video",
+   "desde": 0.2
   },
   {
    "tipo": "afirmacion",
    "dur": 3,
    "titulo": "En enero toca|*recategorizarte.*",
    "sub": "Lo que definas ahí lo pagás todo el semestre.",
-   "toma": "oficina-estudio-real",
+   "toma": "firma-sello",
    "desde": 0.5
   },
   {
@@ -58,16 +58,16 @@
    "sufijo": " meses",
    "titulo": "es lo que *mirás*",
    "sub": "para saber dónde estás parado.",
-   "toma": "oficina-equipo",
-   "desde": 3
+   "toma": "notebook-planilla",
+   "desde": 1
   },
   {
    "tipo": "mito",
    "dur": 3.4,
    "mito": "Si no me recategorizo no pasa nada",
    "realidad": "*ARCA* lo puede hacer de oficio",
-   "toma": "contador-cafe-estudio",
-   "desde": 0
+   "toma": "contador-cafe-video",
+   "desde": 0.3
   },
   {
    "tipo": "cierre",

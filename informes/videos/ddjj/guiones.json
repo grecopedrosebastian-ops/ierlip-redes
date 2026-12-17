@@ -1,0 +1,67 @@
+{
+ "agip": {
+  "lineas": [
+   "¿Te llegó la declaración jurada de Ingresos Brutos de la Ciudad y no sabés qué mirar?",
+   "Te la explicamos en un minuto.",
+   "Arriba están tus datos: el período, el vencimiento y tu número de inscripción.",
+   "En el rubro uno está tu actividad, la alícuota y la base imponible: lo que vendiste en el mes, sin IVA.",
+   "La base por la alícuota da el impuesto determinado.",
+   "En el rubro dos se restan las retenciones y percepciones que ya te hicieron.",
+   "Si te retuvieron más de lo que te toca, queda un saldo a tu favor para el mes siguiente.",
+   "Y abajo, lo más importante: el total a pagar.",
+   "Vos tenés el control. Nosotros, el seguimiento.",
+   "Estudio Integral IERLIP."
+  ],
+  "escenas": [
+   {"l": [0, 1], "intro": true, "head": "¿Qué mirar en tu <em>DDJJ de AGIP?</em>", "ch": "RI-1"},
+   {"l": [2], "head": "Tus <em>datos</em> y el período", "cam": ["encabezado"], "hl": [["periodo", 2, 0.25], ["venc", 2, 0.45], ["isib", 2, 0.7]], "ch": "RI-2"},
+   {"l": [3, 4], "head": "Rubro I: <em>el impuesto</em>", "cam": ["rubro1"], "hl": [["alic", 3, 0.35], ["base", 3, 0.55], ["det", 4, 0.3]], "ch": "RI-3"},
+   {"l": [5, 6], "head": "Rubro II: <span class=\"c\">lo que se resta</span>", "cam": ["rubro2"], "hl": [["ret", 5, 0.5], ["perc", 5, 0.7], ["subcont", 6, 0.6]], "ch": "RI-2"},
+   {"l": [7], "head": "El <em>total a pagar</em>", "cam": ["saldo"], "hl": [["total", 7, 0.5]], "ch": "RI-4"},
+   {"l": [8, 9], "close": true}
+  ]
+ },
+ "arba": {
+  "lineas": [
+   "¿Cómo se lee la declaración jurada de Ingresos Brutos de ARBA?",
+   "Te lo mostramos paso a paso.",
+   "Arriba: el período, si es original o rectificativa, y la fecha de vencimiento.",
+   "Después, los ingresos de cada actividad, la alícuota y el impuesto determinado.",
+   "Las deducciones son lo que ya te retuvieron o percibieron: retenciones, retenciones bancarias y percepciones.",
+   "El saldo de la declaración es el impuesto menos esas deducciones.",
+   "Si tenías saldo a favor de meses anteriores, se descuenta.",
+   "Lo que queda al cierre es lo que pagás. Si da negativo, es saldo a tu favor.",
+   "Vos tenés el control. Nosotros, el seguimiento.",
+   "Estudio Integral IERLIP."
+  ],
+  "escenas": [
+   {"l": [0, 1], "intro": true, "head": "¿Qué mirar en tu <em>DDJJ de ARBA?</em>", "ch": "RI-1"},
+   {"l": [2], "head": "Período y <em>vencimiento</em>", "cam": ["encabezado"], "hl": [["periodo", 2, 0.15], ["tipo", 2, 0.35], ["venc", 2, 0.7]], "ch": "RI-2"},
+   {"l": [3], "head": "Ingresos e <em>impuesto</em>", "cam": ["actividad"], "hl": [["actividad", 3, 0.3]], "ch": "RI-3"},
+   {"l": [4], "head": "Lo que <span class=\"c\">ya te descontaron</span>", "cam": ["deducciones"], "hl": [["deducciones", 4, 0.3]], "ch": "RI-2"},
+   {"l": [5, 6, 7], "head": "El <em>saldo</em> al cierre", "cam": ["saldos"], "hl": [["saldodj", 5, 0.3], ["anterior", 6, 0.3], ["cierre", 7, 0.2]], "ch": "RI-4"},
+   {"l": [8, 9], "close": true}
+  ]
+ },
+ "cm": {
+  "lineas": [
+   "Si vendés en más de una provincia, tu Ingresos Brutos va por Convenio Multilateral.",
+   "Así se lee la declaración mensual.",
+   "Es el formulario CM cero tres. Arriba: tu CUIT, el anticipo y si es original o rectificativa.",
+   "Abajo hay una fila por cada jurisdicción donde tenés actividad.",
+   "Primero, el impuesto determinado en cada una, según cómo se reparten tus ingresos.",
+   "Después se restan las retenciones, percepciones y saldos a favor.",
+   "Y queda el resultado de cada provincia: a tu favor o a pagar.",
+   "Abajo, el total a pagar de todas las jurisdicciones.",
+   "Vos tenés el control. Nosotros, el seguimiento.",
+   "Estudio Integral IERLIP."
+  ],
+  "escenas": [
+   {"l": [0, 1], "intro": true, "head": "¿Qué mirar en tu <em>Convenio Multilateral?</em>", "ch": "RI-1"},
+   {"l": [2], "head": "El <em>CM03</em>, mes a mes", "cam": ["encabezado"], "hl": [["anticipo", 2, 0.5], ["secuencia", 2, 0.75]], "ch": "RI-2"},
+   {"l": [3, 4, 5, 6], "head": "Una fila por <em>jurisdicción</em>", "cam": ["tabla"], "hl": [["fila1", 3, 0.4], ["fila2", 3, 0.6], ["cdet", 4, 0.2], ["crest", 5, 0.3], ["cfav", 6, 0.55], ["cpag", 6, 0.8]], "ch": "RI-3"},
+   {"l": [7], "head": "El <em>total a pagar</em>", "cam": ["total"], "hl": [["total", 7, 0.4]], "ch": "RI-4"},
+   {"l": [8, 9], "close": true}
+  ]
+ }
+}
