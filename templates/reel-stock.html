@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!-- Reel "stock" (estilo aprobado el 17/12/2026): video de fondo de estudio contable + títulos animados.
+     Esta página es SOLO la capa de textos, con fondo transparente; scripts/reel-stock.py la pone encima del video.
+     Datos en window.PIEZA (ver piezas/ejemplo/reel-stock.json). Variantes de escena (tipo):
+     gancho · afirmacion · paso · barra · lista · dato · mito · cierre.
+     En los títulos, lo que va entre *asteriscos* sale en lila; "|" corta línea. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: Anton; src: url(../node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2); }
+@font-face { font-family: Anton; src: url(../node_modules/@fontsource/anton/files/anton-latin-ext-400-normal.woff2); unicode-range: U+0100-024F; }
+@font-face { font-family: Inter; font-weight: 400; src: url(../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 600; src: url(../node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2); }
+@font-face { font-family: Inter; font-weight: 700; src: url(../node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2); }
+:root { --azul: #0A192F; --azul2: #0F2B5C; --violeta: #7C3AED; --lila: #A78BFA; --celeste: #60A5FA; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; background: transparent; overflow: hidden; }
+body { font-family: Inter, sans-serif; color: #fff; position: relative; }
+/* Oscurece el video para que se lean los textos (arriba suave, abajo fuerte). */
+#velo { position: absolute; inset: 0; background:
+  linear-gradient(180deg, rgba(10,25,47,.45) 0%, rgba(10,25,47,.05) 22%, rgba(10,25,47,.25) 40%, rgba(10,25,47,.88) 68%, rgba(10,25,47,.96) 100%); }
+#logo { position: absolute; left: 64px; top: 150px; background: #fff; border-radius: 60px; padding: 18px 34px; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
+#logo img { height: 74px; display: block; }
+.escena { position: absolute; left: 76px; right: 170px; top: 720px; display: none; }  /* 170 px libres a la derecha: botones de TikTok */
+.tag { display: inline-block; background: var(--violeta); color: #fff; font-weight: 700; font-size: 30px; letter-spacing: 3px;
+  text-transform: uppercase; padding: 10px 26px; border-radius: 40px; margin-bottom: 26px; }
+.titulo { font-family: Anton, sans-serif; text-transform: uppercase; line-height: 1.02; font-size: 118px; letter-spacing: .5px; }
+.titulo .l { display: block; overflow: hidden; padding: 22px 0 6px; margin-top: -22px; }  /* el padding de arriba deja ver tildes y Ñ */
+.titulo .l > span { display: inline-block; will-change: transform; }
+.titulo em { font-style: normal; color: var(--lila); }
+.sub { font-size: 40px; font-weight: 600; line-height: 1.3; margin-top: 26px; color: #E8E6F5; max-width: 820px; }
+.num { font-family: Anton, sans-serif; font-size: 330px; line-height: .9; color: var(--celeste); margin-bottom: 10px;
+  background: linear-gradient(180deg, var(--celeste), var(--violeta)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cifra { font-family: Anton, sans-serif; font-size: 230px; line-height: 1; color: var(--celeste); text-transform: uppercase; }
+.cifra small { font-size: 110px; color: #fff; margin-left: 14px; }
+.medidor { position: relative; margin-top: 70px; height: 26px; border-radius: 20px; background: rgba(255,255,255,.18); }
+.medidor .lleno { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 20px; background: linear-gradient(90deg, var(--celeste), var(--violeta)); }
+.medidor .tope { position: absolute; top: -34px; bottom: -34px; width: 5px; background: #fff; border-radius: 3px; }
+.medidor .etq { position: absolute; top: -84px; transform: translateX(-50%); font-weight: 700; font-size: 30px; white-space: nowrap; }
+.items { margin-top: 40px; }
+.items .it { display: flex; align-items: center; gap: 26px; font-size: 46px; font-weight: 700; padding: 22px 0; border-bottom: 2px solid rgba(255,255,255,.14); }
+.items .it b { flex: none; width: 62px; height: 62px; border-radius: 14px; background: var(--violeta); display: grid; place-items: center; font-size: 34px; }
+.mito .tachado span { color: rgba(255,255,255,.75); background: linear-gradient(#FF5C7A, #FF5C7A) no-repeat 0 58% / 0% 10px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.sello { display: inline-block; font-weight: 700; font-size: 32px; letter-spacing: 4px; padding: 8px 22px; border-radius: 10px; margin-bottom: 18px; }
+/* Cierre: placa llena (tapa el video). */
+#cierre { position: absolute; inset: 0; display: none; background: radial-gradient(120% 70% at 85% 10%, #4C1D95 0%, transparent 60%),
+  linear-gradient(180deg, var(--azul2) 0%, #1E1B4B 45%, var(--azul) 100%); }
+#cierre .caja { position: absolute; left: 76px; right: 120px; top: 600px; }
+#cierre .marca { background: #fff; border-radius: 26px; padding: 30px 40px; display: inline-block; margin-bottom: 60px; }
+#cierre .marca img { height: 150px; display: block; }
+#cierre .cta { display: inline-block; background: var(--violeta); font-weight: 700; font-size: 42px; padding: 24px 46px; border-radius: 60px; margin-top: 44px; }
+#cierre .redes { font-size: 34px; font-weight: 600; margin-top: 44px; color: #D9D6F0; }
+#cierre .legal { font-size: 24px; margin-top: 26px; color: rgba(255,255,255,.55); }
+</style>
+</head>
+<body>
+<div id="velo"></div>
+<div id="escenas"></div>
+<div id="cierre"><div class="caja">
+  <div class="marca"><img src="../assets/logo/ierlip-logo-color.png"></div>
+  <div class="titulo" id="cierre-titulo"></div>
+  <div class="cta" id="cierre-cta"></div>
+  <div class="redes">estudioierlip.com · @estudioierlip</div>
+  <div class="legal">Contenido informativo, no reemplaza el asesoramiento profesional de tu caso.</div>
+</div></div>
+<div id="logo"><img src="../assets/logo/ierlip-logo-color.png"></div>
+<script>
+const P = window.PIEZA || {
+  escenas: [
+    { tipo: "gancho", dur: 3.2, tag: "Monotributo", titulo: "¿Facturaste|*más* este|año?" },
+    { tipo: "afirmacion", dur: 3, titulo: "En enero toca|*recategorizarte.*", sub: "Lo que definas ahí lo pagás todo el semestre." },
+    { tipo: "paso", dur: 3, num: "1", titulo: "Sumá tus|*últimos 12 meses*", sub: "Todo lo facturado, no solo diciembre." },
+    { tipo: "barra", dur: 3, num: "2", titulo: "Comparalo con|*tu categoría*", etiqueta: "Tope de tu categoría", valor: 0.82, tope: 0.78 },
+    { tipo: "lista", dur: 3.6, num: "3", titulo: "No es solo|*lo facturado*", items: ["Alquiler del local", "Metros que usás", "Consumo de luz"] },
+    { tipo: "dato", dur: 3, numero: 12, prefijo: "", sufijo: " meses", titulo: "es lo que *mirás*", sub: "para saber dónde estás parado." },
+    { tipo: "mito", dur: 3.4, mito: "Si no me recategorizo no pasa nada", realidad: "*ARCA* lo puede hacer de oficio" },
+    { tipo: "cierre", dur: 3.4, titulo: "Te decimos en|qué categoría|*quedás.*", cta: "Escribinos por WhatsApp" }
+  ]
+};
+const ease = x => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
+const fmtTitulo = s => s.split("|").map(l => `<span class="l"><span>${l.replace(/\*([^*]+)\*/g, "<em>$1</em>")}</span></span>`).join("");
+let t0 = 0;
+const escenas = P.escenas.map(e => { const x = { ...e, ini: t0 }; t0 += e.dur; return x; });
+window.TOTAL = t0;
+const cont = document.getElementById("escenas");
+for (const e of escenas) {
+  if (e.tipo === "cierre") { e.el = document.getElementById("cierre");
+    document.getElementById("cierre-titulo").innerHTML = fmtTitulo(e.titulo);
+    document.getElementById("cierre-cta").textContent = e.cta || "Escribinos por WhatsApp"; continue; }
+  const d = document.createElement("div"); d.className = "escena " + e.tipo; let h = "";
+  if (e.tag) h += `<div class="tag">${e.tag}</div>`;
+  if (e.num) h += `<div class="num">${e.num}</div>`;
+  if (e.tipo === "dato") h += `<div class="cifra"><span class="cuenta">0</span></div>`;
+  if (e.tipo === "mito") {
+    h += `<div class="sello" style="background:#FF5C7A">MITO</div><div class="sub tachado" style="font-size:60px;margin:0 0 50px"><span>${e.mito}</span></div>`;
+    h += `<div class="sello" style="background:#22C55E">REALIDAD</div><div class="titulo" style="font-size:96px">${fmtTitulo(e.realidad)}</div>`;
+  } else h += `<div class="titulo">${fmtTitulo(e.titulo)}</div>`;
+  if (e.sub) h += `<div class="sub">${e.sub}</div>`;
+  if (e.tipo === "barra") h += `<div class="medidor"><div class="lleno"></div><div class="tope" style="left:${e.tope * 100}%"></div><div class="etq" style="left:${e.tope * 100}%">${e.etiqueta || ""}</div></div>`;
+  if (e.tipo === "lista") h += `<div class="items">${e.items.map((s, i) => `<div class="it"><b>${i + 1}</b>${s}</div>`).join("")}</div>`;
+  d.innerHTML = h; cont.appendChild(d); e.el = d;
+  if (e.tipo === "paso" || e.tipo === "barra" || e.tipo === "lista") d.style.top = "560px";
+}
+// Las escenas de texto quedan en el tercio medio-bajo; el gancho, un poco más arriba (lo primero que se ve).
+for (const e of escenas) if (e.tipo === "gancho") e.el.style.top = "640px";
+// "posicion": "abajo" (lo pone solo reel-stock.py cuando la toma es una foto con persona): el bloque termina a 1640 px
+// y deja libre la cara, que en esas fotos está en el tercio de arriba.
+const ubicar = () => { for (const e of escenas) if (e.posicion === "abajo" && e.tipo !== "cierre") {
+  e.el.style.display = "block"; e.el.style.top = Math.max(560, 1640 - e.el.getBoundingClientRect().height) + "px"; e.el.style.display = "none"; } };
+
+window.cuadro = t => {
+  const enCierre = escenas.some(e => e.tipo === "cierre" && t >= e.ini);
+  document.getElementById("logo").style.display = enCierre ? "none" : "block";
+  document.getElementById("velo").style.display = enCierre ? "none" : "block";
+  for (const e of escenas) {
+    const lt = t - e.ini, on = lt >= 0 && lt < e.dur;
+    e.el.style.display = on ? "block" : "none";
+    if (!on) continue;
+    const sal = e.tipo === "cierre" ? 0 : ease((lt - (e.dur - 0.28)) / 0.28);   // salida: todo sube y se va
+    e.el.querySelectorAll(".titulo .l > span").forEach((s, i) => {
+      const ent = ease((lt - 0.08 - i * 0.11) / 0.42);
+      s.style.transform = `translateY(${(1 - ent) * 110 - sal * 110}%)`;
+    });
+    const fade = (sel, d0, dur = 0.4) => e.el.querySelectorAll(sel).forEach((x, i) => {
+      const k = ease((lt - d0 - i * 0.18) / dur); x.style.opacity = k * (1 - sal); x.style.transform = `translateY(${(1 - k) * 30}px)`; });
+    fade(".tag", 0); fade(".sub", 0.45); fade(".sello", 0.05); fade(".items .it", 0.55); fade(".medidor", 0.4);
+    const num = e.el.querySelector(".num");
+    if (num) { const k = ease((lt - 0) / 0.35); num.style.opacity = k * (1 - sal); num.style.transform = `scale(${0.7 + 0.3 * k})`; num.style.transformOrigin = "left bottom"; }
+    if (e.tipo === "dato") { const k = ease((lt - 0.1) / 1.2); const c = e.el.querySelector(".cuenta");
+      c.innerHTML = (e.prefijo || "") + Math.round(e.numero * k).toLocaleString("es-AR") + (e.sufijo ? `<small>${e.sufijo}</small>` : "");
+      e.el.querySelector(".cifra").style.opacity = 1 - sal; }
+    if (e.tipo === "barra") { const k = ease((lt - 0.7) / 1.4); e.el.querySelector(".lleno").style.width = (e.valor * 100 * k) + "%"; }
+    if (e.tipo === "mito") { const k = ease((lt - 0.7) / 0.35); e.el.querySelector(".tachado span").style.backgroundSize = `${k * 100}% 10px`; }
+    if (e.tipo === "cierre") { const k = ease(lt / 0.5); e.el.style.opacity = k;
+      e.el.querySelector(".marca").style.transform = `scale(${0.85 + 0.15 * ease((lt - 0.1) / 0.5)})`;
+      fade(".cta", 0.7); fade(".redes", 0.9); fade(".legal", 1.0); }
+  }
+};
+window.ready = document.fonts.ready.then(() => Promise.all([...document.images].map(i => i.decode().catch(() => {})))).then(ubicar);
+</script>
+</body>
+</html>

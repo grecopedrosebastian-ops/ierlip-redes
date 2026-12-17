@@ -193,9 +193,14 @@ def armar(fecha):
     solo_tiktok = bool(meta.get("reel_solo_tiktok"))  # los jueves: el reel va a mano a TikTok, no a Instagram
     if reel.exists() and (SALIDA / "reel" / "texto.txt").exists() and not solo_tiktok:
         (base / "reel").mkdir()
-        shutil.copy(reel, base / "reel" / "reel.mp4")
+        shutil.copy(reel, base / "reel" / "reel.mp4")   # la versión cómic con voz: la toma TikTok (Metricool)
+        # Desde el 17/12 Instagram lleva el estilo "stock" (tomas de estudio + títulos), si se armó.
+        ig = SALIDA / "reel" / "reel-ig.mp4"
+        if ig.exists():
+            shutil.copy(ig, base / "reel" / "reel-ig.mp4")
         caption, hora = separar_hora((SALIDA / "reel" / "texto.txt").read_text(encoding="utf-8"), defecto["reel"])
-        piezas.append({"id": "reel", "tipo": "reel", "archivos": ["reel/reel.mp4"], "caption": caption, "hora": hora,
+        archivo = "reel/reel-ig.mp4" if ig.exists() else "reel/reel.mp4"
+        piezas.append({"id": "reel", "tipo": "reel", "archivos": [archivo], "caption": caption, "hora": hora,
                        "estado": "pendiente", "redes": {}})
     if not piezas:
         sys.exit("No hay piezas para la cola")

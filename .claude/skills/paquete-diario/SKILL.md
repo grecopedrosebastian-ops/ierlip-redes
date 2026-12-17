@@ -46,6 +46,8 @@ El tema no puede repetir los de los últimos 30 días.
   `placa1/` y anotá en `needs_review` "Carrusel animado: lo renderiza Claude a pedido". Seba lo sube a mano.
 - **Reel "Lo que te diría tu contador":** el caso con números de la línea del día (tabla de arriba). Todo el detalle está
   en `reel-explicado.md`, en esta misma carpeta: leelo entero (su tabla de líneas quedó como lista de ideas).
+- **Versión para Instagram (desde el 17/12):** el mismo caso, en el estilo "stock" (tomas de estudio contable +
+  títulos, sin voz). Instagram lleva esa; TikTok, la cómica con voz. Detalle en `reel-stock.md`: leelo entero.
 - **Reel solo para TikTok (los jueves):** ver la sección 7.
 
 ## 3. Verificar
@@ -83,7 +85,7 @@ Solo lo que toca hoy (no dejes carpetas con archivos a medias):
     por débito o a mano? 👇", "¿Cuál de las 3 no sabías?". Nunca un "¿Qué opinás?" a secas.
   - "Guardalo y mandáselo a quien lo necesite 📌", "Escribinos por WhatsApp: +54 11 4992-2513", "@estudioierlip · estudioierlip.com" y de 5 a 8 hashtags con #EstudioIERLIP.
   - Al final, una línea con la hora sugerida: 12:00 (11:00 los sábados).
-- **Días de reel:** `reel/explicado.json` y `reel/texto.txt`, con el formato de `reel-explicado.md` (también con la
+- **Días de reel:** `reel/explicado.json`, `reel/stock.json` (la versión para Instagram, `reel-stock.md`) y `reel/texto.txt`, con el formato de `reel-explicado.md` (también con la
   pregunta para comentar). Hora sugerida: 18:00; los lunes, 20:00, porque a las 18:00 sale el video de vencimientos.
 - **Jueves:** además, el reel para TikTok en `reel/` (sección 7).
 - `meta.json`: `{"resumen": {"placa1": "...", "reel": "..."}, "reel_solo_tiktok": true|false, "sources": [urls oficiales], "needs_review": [...]}` (solo las claves de lo que armaste).

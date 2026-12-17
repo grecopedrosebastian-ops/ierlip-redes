@@ -1,0 +1,79 @@
+{
+ "musica": "assets/audio/reel-stock.mp3",
+ "escenas": [
+  {
+   "tipo": "gancho",
+   "dur": 3.2,
+   "tag": "Monotributo",
+   "titulo": "¿Facturaste|*más* este|año?",
+   "toma": "contador-escritorio-estudio",
+   "desde": 0
+  },
+  {
+   "tipo": "afirmacion",
+   "dur": 3,
+   "titulo": "En enero toca|*recategorizarte.*",
+   "sub": "Lo que definas ahí lo pagás todo el semestre.",
+   "toma": "oficina-estudio-real",
+   "desde": 0.5
+  },
+  {
+   "tipo": "paso",
+   "dur": 3,
+   "num": "1",
+   "titulo": "Sumá tus|*últimos 12 meses*",
+   "sub": "Todo lo facturado, no solo diciembre.",
+   "toma": "manos-calculadora",
+   "desde": 0.5
+  },
+  {
+   "tipo": "barra",
+   "dur": 3,
+   "num": "2",
+   "titulo": "Comparalo con|*tu categoría*",
+   "etiqueta": "Tope de tu categoría",
+   "valor": 0.82,
+   "tope": 0.78,
+   "toma": "contador-factura-notebook",
+   "desde": 0
+  },
+  {
+   "tipo": "lista",
+   "dur": 3.6,
+   "num": "3",
+   "titulo": "No es solo|*lo facturado*",
+   "items": [
+    "Alquiler del local",
+    "Metros que usás",
+    "Consumo de luz"
+   ],
+   "toma": "contador-con-clienta",
+   "desde": 0
+  },
+  {
+   "tipo": "dato",
+   "dur": 3,
+   "numero": 12,
+   "prefijo": "",
+   "sufijo": " meses",
+   "titulo": "es lo que *mirás*",
+   "sub": "para saber dónde estás parado.",
+   "toma": "oficina-equipo",
+   "desde": 3
+  },
+  {
+   "tipo": "mito",
+   "dur": 3.4,
+   "mito": "Si no me recategorizo no pasa nada",
+   "realidad": "*ARCA* lo puede hacer de oficio",
+   "toma": "contador-cafe-estudio",
+   "desde": 0
+  },
+  {
+   "tipo": "cierre",
+   "dur": 3.4,
+   "titulo": "Te decimos en|qué categoría|*quedás.*",
+   "cta": "Escribinos por WhatsApp"
+  }
+ ]
+}

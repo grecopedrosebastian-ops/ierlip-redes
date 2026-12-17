@@ -112,6 +112,12 @@ jobs:
           ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
         run: bash scripts/reel-explicado.sh bot/salida/reel/explicado.json bot/salida/reel/reel.mp4
 
+      # Desde el 17/12: Instagram lleva el estilo "stock" (tomas de estudio contable + títulos); TikTok sigue con el cómic.
+      - name: Armar el reel para Instagram
+        if: env.SALTAR != '1' && hashFiles('bot/salida/reel/stock.json') != ''
+        continue-on-error: true   # si falla, Instagram usa el reel cómic
+        run: python3 scripts/reel-stock.py bot/salida/reel/stock.json bot/salida/reel/reel-ig.mp4
+
       - name: Mandar por Telegram
         if: env.SALTAR != '1'
         run: python3 scripts/bot/telegram_bot.py paquete

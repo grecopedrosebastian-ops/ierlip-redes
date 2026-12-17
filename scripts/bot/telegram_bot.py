@@ -261,6 +261,10 @@ if __name__ == "__main__":
             if meta.get("reel_solo_tiktok"):
                 tg.texto("🎵 REEL PARA TIKTOK (subilo vos; en Instagram hoy va solo el carrusel): "
                          + resumen.get("reel", "reel del día"))
+            elif (SALIDA / "reel" / "reel-ig.mp4").exists():   # desde el 17/12: dos versiones del mismo reel
+                tg.texto("🎬 Reel: " + resumen.get("reel", "reel del día")
+                         + "\n1) Instagram (tomas de estudio)  2) TikTok (cómic con voz)")
+                tg.documentos([SALIDA / "reel" / "reel-ig.mp4"])
             else:
                 tg.texto("🎬 Reel: " + resumen.get("reel", "reel del día"))
             tg.documentos([SALIDA / "reel" / "reel.mp4"])
