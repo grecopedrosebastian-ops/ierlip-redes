@@ -1,0 +1,22 @@
+{
+  "fecha": "2026-12-19",
+  "aprobacion": null,
+  "piezas": [
+    {
+      "id": "placa1",
+      "tipo": "carrusel",
+      "archivos": [
+        "placa1/1.jpg",
+        "placa1/2.jpg",
+        "placa1/3.jpg",
+        "placa1/4.jpg",
+        "placa1/5.jpg"
+      ],
+      "caption": "🗓️ Monotributo · Recategorización de febrero 2027\n\nEn febrero toca recategorizarse, con plazo hasta el 5. Se mira lo que pasó entre enero y diciembre de 2026: ingresos, alquileres, superficie del local y energía eléctrica.\nSi cambió algo, entrás al portal Monotributo con clave fiscal y comparás con la escala nueva, que se actualiza por inflación.\nSi seguís igual o tenés menos de 6 meses de actividad, no hacés nada.\nOjo: si tus compras, gastos o acreditaciones superan el tope de tu categoría, ARCA puede recategorizarte de oficio y te avisa en el domicilio fiscal electrónico.\n\n¿Ya sumaste lo que facturaste este año o lo dejás para febrero? 👇\n\nGuardalo y mandáselo a quien lo necesite 📌\nEscribinos por WhatsApp: +54 11 4992-2513\n@estudioierlip · estudioierlip.com\n\n#EstudioIERLIP #Monotributo #Recategorizacion #ARCA #Emprendedores #Impuestos",
+      "hora": "11:00",
+      "estado": "pendiente",
+      "redes": {}
+    }
+  ],
+  "mensaje_id": null
+}
