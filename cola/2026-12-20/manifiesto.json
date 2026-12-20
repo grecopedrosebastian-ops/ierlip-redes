@@ -1,6 +1,9 @@
 {
   "fecha": "2026-12-20",
-  "aprobacion": null,
+  "aprobacion": {
+    "alcance": "todo",
+    "hora": "2026-12-20T13:21-03:00"
+  },
   "piezas": [
     {
       "id": "reel",
@@ -10,7 +13,7 @@
       ],
       "caption": "📱 ¿Lo sabías: sí o no?\nFacturás poco y aun así te pueden sacar del monotributo: si vendés productos, ningún precio por unidad puede pasar de $716.840,77 (vigente desde el 1/8/2026).\nEjemplo: 3 celulares por mes a $800.000 son $2.400.000 por mes y entrás en la categoría D. Pero cada celular pasa el tope por $83.159.\nSi lo pasás, quedás excluido y no podés volver por 3 años calendario. Si vas a vender caro, antes de inscribirte hacé la cuenta como inscripto.\n¿Vos qué vendés o pensás vender? Contanos 👇\nGuardalo y mandáselo a quien lo necesite 📌\nEscribinos por WhatsApp: +54 11 4992-2513\n@estudioierlip · estudioierlip.com\n#EstudioIERLIP #Emprendedores #Monotributo #PrimerosPasos #Reventa #ARCA #ImpuestosArgentina",
       "hora": "18:00",
-      "estado": "pendiente",
+      "estado": "aprobada",
       "redes": {}
     }
   ],
