@@ -1,0 +1,18 @@
+{
+  "fecha": "2026-12-23",
+  "aprobacion": null,
+  "piezas": [
+    {
+      "id": "reel",
+      "tipo": "reel",
+      "archivos": [
+        "reel/reel-ig.mp4"
+      ],
+      "caption": "💈 ¿Abrirías una barbería con $6 M: sí o no?\nUn ejemplo: 250 cortes por mes a $12.000 son $3.000.000. Después de alquiler, productos, luz y la cuota del monotributo E ($119.811,45), te quedan unos $2.030.000: unos $8.100 por corte.\nPero eso no es ganancia, es tu sueldo. Y la cuenta no muestra tus vacaciones ni Ingresos Brutos.\nOjo: con un corte más por mes pasás el tope anual de la E y la cuota sube unos $31.000.\n¿Vos cuánto cobrarías el corte para que garpe? Contanos 👇\nGuardalo y mandáselo a quien lo necesite 📌\nEscribinos por WhatsApp: +54 11 4992-2513\n@estudioierlip · estudioierlip.com\n#EstudioIERLIP #Emprendedores #Monotributo #Barberia #Peluqueria #Pymes #ImpuestosArgentina",
+      "hora": "18:00",
+      "estado": "pendiente",
+      "redes": {}
+    }
+  ],
+  "mensaje_id": null
+}
