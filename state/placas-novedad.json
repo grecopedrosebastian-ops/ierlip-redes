@@ -5,6 +5,14 @@
       "tema": "azul",
       "titulo": "Hoy vence el IVA, CUIT 8 y 9 (adelantado del 24)",
       "norma": "RG 5934/2026"
+    },
+    {
+      "fecha": "2026-12-24",
+      "tema": "crema",
+      "estilo": 5,
+      "ruiditos": "clasico",
+      "titulo": "Certificado digital de ingresos con QR para el personal de casas particulares",
+      "norma": "RG 5936/2026"
     }
   ]
 }
