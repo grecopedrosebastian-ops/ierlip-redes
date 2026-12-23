@@ -1,0 +1,21 @@
+{
+  "fecha": "2026-12-24",
+  "aprobacion": null,
+  "piezas": [
+    {
+      "id": "reel",
+      "tipo": "reel",
+      "archivos": [
+        "reel/reel.mp4"
+      ],
+      "caption": "🏠 Casas particulares: ya podés demostrar tus ingresos con un certificado de ARCA\nSi trabajás en casas particulares, entrás con tu clave fiscal al servicio \"Personal de Casas Particulares\" y bajás el Certificado Digital de Ingresos Laborales.\nMuestra tus últimos 6 meses de sueldo, con todos tus empleadores, y trae un código QR para que lo validen.\nSirve para alquilar, pedir un crédito o hacer un trámite. Rige desde el 16/12 (RG 5936/2026).\n¿Conocés a alguien que trabaje en casas particulares y lo necesite para alquilar? Pasale el dato 👇\n#estudioierlip #casasparticulares #ARCA #clavefiscal #alquiler",
+      "hora": "09:00",
+      "estado": "pendiente",
+      "redes": {},
+      "novedad": true,
+      "portada": "reel/portada.jpg"
+    }
+  ],
+  "mensaje_id": null,
+  "auto_hora": "11:30"
+}
