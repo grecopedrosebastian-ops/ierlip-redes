@@ -1,7 +1,21 @@
 {
   "fecha": "2026-12-23",
-  "aprobacion": null,
+  "aprobacion": {
+    "alcance": "placas",
+    "hora": "2026-12-22T23:30-03:00"
+  },
   "piezas": [
+    {
+      "id": "placa1",
+      "tipo": "imagen",
+      "archivos": [
+        "placa1/1.jpg"
+      ],
+      "caption": "📅 IVA · Hoy vence para CUIT terminados en 8 y 9\n\nEl vencimiento era el 24, pero ARCA lo pasó al miércoles 23 de diciembre (RG 5934/2026).\n✅ Declaración jurada de IVA de noviembre y pago del saldo.\n✅ Micro y pequeñas empresas: también el IVA de septiembre que quedó diferido.\n\n¿Ya lo presentaste o te agarró a último momento? 👇\nMandáselo a quien tenga CUIT terminado en 8 o 9 📌\n\n#iva #vencimientos #arca #responsableinscripto #pymes #estudioierlip",
+      "hora": "09:00",
+      "estado": "aprobada",
+      "redes": {}
+    },
     {
       "id": "reel",
       "tipo": "reel",
@@ -10,7 +24,7 @@
       ],
       "caption": "💈 ¿Abrirías una barbería con $6 M: sí o no?\nUn ejemplo: 250 cortes por mes a $12.000 son $3.000.000. Después de alquiler, productos, luz y la cuota del monotributo E ($119.811,45), te quedan unos $2.030.000: unos $8.100 por corte.\nPero eso no es ganancia, es tu sueldo. Y la cuenta no muestra tus vacaciones ni Ingresos Brutos.\nOjo: con un corte más por mes pasás el tope anual de la E y la cuota sube unos $31.000.\n¿Vos cuánto cobrarías el corte para que garpe? Contanos 👇\nGuardalo y mandáselo a quien lo necesite 📌\nEscribinos por WhatsApp: +54 11 4992-2513\n@estudioierlip · estudioierlip.com\n#EstudioIERLIP #Emprendedores #Monotributo #Barberia #Peluqueria #Pymes #ImpuestosArgentina",
       "hora": "18:00",
-      "estado": "pendiente",
+      "estado": "descartada",
       "redes": {}
     }
   ],
