@@ -1,5 +1,6 @@
 # Placa diaria de novedades para Instagram (vencimientos, ARCA, ARBA y AGIP), con el estilo de las portadas 2027.
 # Se arma la noche anterior y llega por Telegram; a las 9:00 llegan los botones. Si Seba no contesta, sale a las 11:30.
+# Desde el 23/12 es un video corto (Reel) que rota estilo, color y ruiditos (scripts/placa-turno.py). Si el video falla, sale la placa fija.
 # Skill: .claude/skills/placa-diaria · Publica: publicar.yml (API de Instagram, no usa el cupo de Metricool).
 name: Placa diaria de novedades
 
@@ -9,6 +10,11 @@ on:
     - cron: "37 4 * * *"    # respaldos: si la placa ya está armada, no hacen nada
     - cron: "7 11 * * *"
   workflow_dispatch:
+    inputs:
+      prueba:
+        description: "Prueba: solo arma los videos de ejemplo para medir el tiempo. No manda ni publica"
+        type: boolean
+        default: false
 
 concurrency:
   group: placa-diaria
@@ -22,7 +28,7 @@ permissions:
 jobs:
   placa:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     env:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -51,17 +57,27 @@ jobs:
           fi
           echo "FECHA_PAQUETE=$f" >> "$GITHUB_ENV"
           echo "Paquete para el $f"
+          if [ "${{ inputs.prueba }}" = "true" ]; then echo "SALTAR=1" >> "$GITHUB_ENV"; fi
 
       - name: Preparar render
-        if: env.SALTAR != '1'
+        if: env.SALTAR != '1' || inputs.prueba
         run: |
           npm ci
           for i in 1 2 3; do
-            npx playwright install --with-deps chromium && break
+            npx playwright install --with-deps chromium && sudo apt-get install -y -q ffmpeg > /dev/null && break
             [ "$i" = 3 ] && exit 1
             echo "Falló la instalación (intento $i), reintento en 60 s"; sleep 60; sudo apt-get update -q || true
           done
           pip install -q pillow
+
+      - name: Prueba de armado (no manda ni publica)
+        if: inputs.prueba
+        run: |
+          mkdir -p prueba
+          for n in 5 7 8 9; do s=$(date +%s); node scripts/placa-animada.mjs piezas/2027/novedades/ejemplos/estilo-$n.json prueba/estilo-$n.mp4; echo "estilo $n: $(( $(date +%s) - s )) s"; done
+      - if: inputs.prueba
+        uses: actions/upload-artifact@v4
+        with: { name: prueba-placas, path: prueba, retention-days: 3 }
 
       - name: Preparar la clave de Claude
         if: env.SALTAR != '1'
@@ -93,9 +109,17 @@ jobs:
       - name: Renderizar y controlar
         if: env.SALTAR != '1'
         run: |
-          node scripts/placa-novedad.mjs bot/salida/placa1/spec.json bot/salida/placa1/pieza.png
           python3 -c "import json; m=json.load(open('bot/salida/meta.json')); assert m['auto_hora'] == '11:30' and m['resumen']['placa1'] and m['sources']"
           test -s bot/salida/placa1/texto.txt
+          mkdir -p bot/salida/reel
+          if timeout 2700 node scripts/placa-animada.mjs bot/salida/placa1/spec.json bot/salida/reel/reel.mp4 && test -s bot/salida/reel/reel.mp4; then
+            mv bot/salida/reel/reel.jpg bot/salida/reel/portada.jpg
+            mv bot/salida/placa1/texto.txt bot/salida/reel/texto.txt
+            rm -rf bot/salida/placa1/pieza*.png
+          else
+            echo "::warning::Falló el video: sale la placa fija"; rm -rf bot/salida/reel
+            node scripts/placa-novedad.mjs bot/salida/placa1/spec.json bot/salida/placa1/pieza.png
+          fi
 
       - name: Mandar por Telegram
         if: env.SALTAR != '1'

@@ -1,0 +1,34 @@
+{
+ "tema": "azul",
+ "seccion": "Vencimiento",
+ "fecha": "Mié 23/12",
+ "titulo": "Hoy vence|el _IVA_|*CUIT 8 y 9*",
+ "detalle": "Si tu CUIT termina en 8 o 9: declaración jurada y pago de noviembre.",
+ "nota": "era el 24: ARCA lo adelantó un día",
+ "dur": 6,
+ "portada": 2.5,
+ "musica": 0.45,
+ "sonidos": [
+  [
+   "swish",
+   0.05,
+   0.35
+  ],
+  [
+   "ding",
+   1.6,
+   0.5
+  ],
+  [
+   "pop",
+   3,
+   0.25
+  ],
+  [
+   "swish",
+   5.05,
+   0.5
+  ]
+ ],
+ "estilo": 4
+}

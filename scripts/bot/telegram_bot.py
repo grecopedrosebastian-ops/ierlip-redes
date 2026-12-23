@@ -241,10 +241,11 @@ if __name__ == "__main__":
         meta = json.loads((SALIDA / "meta.json").read_text(encoding="utf-8"))
         f = dt.date.fromisoformat(os.environ["FECHA_PAQUETE"])
         dias = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
-        tg.texto(f"🗞️ PLACA PARA EL {dias[f.weekday()].upper()} {f.day}/{f.month}: {meta['resumen']['placa1']}\n"
+        tg.texto(f"🗞️ PLACA PARA EL {dias[f.weekday()].upper()} {f.day}/{f.month}: {next(iter(meta['resumen'].values()))}\n"
                  "A las 9:00 te llegan los botones. Si no contestás, sale igual a las 11:30.")
-        tg.documentos([SALIDA / "placa1" / "pieza.png"])
-        tg.texto((SALIDA / "placa1" / "texto.txt").read_text(encoding="utf-8").strip())
+        animada = SALIDA / "reel" / "reel.mp4"
+        tg.documentos([animada, SALIDA / "reel" / "portada.jpg"] if animada.exists() else [SALIDA / "placa1" / "pieza.png"])
+        tg.texto((SALIDA / ("reel" if animada.exists() else "placa1") / "texto.txt").read_text(encoding="utf-8").strip())
         if meta.get("needs_review"):
             tg.texto("🔎 VERIFICAR ANTES DE PUBLICAR\n" + "\n".join(f"• {n}" for n in meta["needs_review"]))
     elif sys.argv[1] == "paquete":  # manda la publicación del día (carrusel o reel) y, los jueves, el reel para TikTok (paquete-diario)

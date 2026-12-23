@@ -1,0 +1,35 @@
+{
+ "tema": "crema",
+ "seccion": "Vencimiento",
+ "fecha": "Mié 23/12",
+ "titulo": "Hoy vence|el _IVA_|*CUIT 8 y 9*",
+ "detalle": "Si tu CUIT termina en 8 o 9: declaración jurada y pago de noviembre.",
+ "nota": "era el 24: ARCA lo adelantó un día",
+ "musica": 0.13,
+ "escenas": [
+  {
+   "voz": "¿Tu CUIT termina en ocho o nueve?",
+   "titulo": "¿Tu CUIT|termina en|*8 o 9?*"
+  },
+  {
+   "voz": "Entonces hoy te vence el IVA.",
+   "titulo": "Hoy te|vence el|*IVA*",
+   "palabra": "IVA",
+   "tapar": true,
+   "aire": 0.9
+  },
+  {
+   "voz": "Era el veinticuatro, pero ARCA lo adelantó un día.",
+   "titulo": "Era el _24_|ARCA lo|*adelantó*",
+   "palabra": "adelantó",
+   "tapar": true,
+   "nota": "declaración y pago de noviembre",
+   "aire": 1.0
+  },
+  {
+   "voz": "Mandáselo a quien lo dejó para mañana.",
+   "titulo": "Mandáselo|a quien lo dejó|*para mañana*"
+  }
+ ],
+ "estilo": 6
+}

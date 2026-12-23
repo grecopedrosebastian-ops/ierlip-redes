@@ -96,7 +96,7 @@ Cambios hechos el 22 y el 27/10, **solo en la copia local, sin push**:
 
 ## Placa diaria de novedades (`.github/workflows/placa-diaria.yml`, desde el 24/12/2026)
 - Una placa 4:5 por día para Instagram, con el estilo de las portadas 2027 y lo más relevante del día (vencimiento, ARCA, ARBA, AGIP). Skill `.claude/skills/placa-diaria`; `templates/placa-novedad.html` + `node scripts/placa-novedad.mjs <spec.json> <salida.jpg|png>`.
-- Llega por Telegram la noche anterior; a las 9:00 llegan los botones. Si Seba no contesta, **sale igual a las 11:30** (pedido del 22/12); solo "No publicar" la frena. El fondo cambia cada día (crema, azul, violeta). Publica `publicar.yml` por la API de Instagram: no usa el cupo de 20 de Metricool ni va a Facebook.
+- Llega por Telegram la noche anterior; a las 9:00 llegan los botones. Si Seba no contesta, **sale igual a las 11:30** (pedido del 22/12); solo "No publicar" la frena. Desde el 23/12 es un **video corto (Reel) con portada**: rota los estilos 7 almanaque 3D, 5 chat, 2 cuadriculado con ícono, 8 letras 3D y 3 tablero, con el 9 collage cada 12 días; el color y los ruiditos cambian todos los días (`scripts/placa-turno.py`, `scripts/placa-animada.mjs`, `scripts/ruiditos.py`). Si el video falla, sale la placa fija. Publica `publicar.yml` por la API de Instagram: no usa el cupo de 20 de Metricool ni va a Facebook.
 - `paquete-diario.yml` sigue en pausa: los dos usan la misma cola por fecha, así que no pueden correr juntos.
 
 ## Informes mensuales y publicidad (desde el 1/12/2026)

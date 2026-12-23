@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><title>Placa novedad animada 2027</title><style>
+/* Versión en movimiento de placa-novedad, en 9:16 para Reels. Todo el texto entre y=250 y y=1480 (zona libre de botones). */
+@font-face{font-family:M;font-weight:900;src:url(../node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:M;font-weight:600;src:url(../node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:P;src:url(../node_modules/@fontsource/patrick-hand/files/patrick-hand-latin-400-normal.woff2)}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;font-family:M;background:var(--f);color:var(--t);position:relative}
+.crema{--f:#ece7da;--t:#0f1a30;--v:#892ca0;--n:#b4530a}.azul{--f:#0f2b5c;--t:#fff;--v:#dca6ec;--n:#f0b43c}.violeta{--f:#7a2590;--t:#fff;--v:#f3d3ff;--n:#ffd27a}
+#g{position:absolute;inset:-120px;background-image:radial-gradient(var(--t) 3px,transparent 3.5px);background-size:60px 60px;opacity:.1}
+svg{position:absolute;inset:0;width:1080px;height:1920px}
+#k{position:absolute;top:262px;left:76px;right:76px;display:flex;justify-content:space-between;font-weight:900;font-size:36px;letter-spacing:.06em;text-transform:uppercase;padding-bottom:22px}#k em{font-style:normal;color:var(--v)}
+#k u{position:absolute;left:0;bottom:0;height:5px;background:var(--t);width:100%;transform-origin:left}
+main{position:absolute;inset:370px 76px 560px;display:flex;flex-direction:column;justify-content:center;gap:36px}
+h1{font-weight:900;line-height:1.08;text-transform:uppercase;letter-spacing:-.03em}
+h1 span{display:block;width:max-content;white-space:nowrap}h1 i{font-style:normal;color:var(--v)}
+h1 b{position:relative;display:block;width:fit-content;padding:4px 24px 8px;margin:12px 0 0 -8px}h1 b s{position:absolute;inset:0;background:#f0b43c;transform-origin:left;z-index:-1}h1 span{position:relative;z-index:1}
+#d{font-weight:600;font-size:46px;line-height:1.35}#n{font:64px/1.1 P;color:var(--n)}#l{position:absolute;left:76px;top:1390px;height:92px}
+#c{position:absolute;left:0;top:0;width:92px;filter:drop-shadow(0 6px 10px #0006)}#o{position:absolute;width:160px;height:160px;border:9px solid #fff;border-radius:50%}
+/* Estilo 2: hoja cuadriculada + ícono que viaja. Estilo 3: tablero de letras. */
+.e2 #g{background-image:linear-gradient(var(--t) 2px,transparent 2px),linear-gradient(90deg,var(--t) 2px,transparent 2px);background-size:72px 72px;opacity:.09}
+.e2 #c,.e2 #o,.e3 #c,.e3 #o,.e3>svg{display:none}.e2 main{top:345px;bottom:665px;gap:28px}#ic{position:absolute;left:0;top:0;width:210px;height:210px;object-fit:contain;filter:drop-shadow(0 18px 16px #0004)}
+.azul #ic,.violeta #ic{filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 18px 16px #0005)}.e3 #g{background:none;opacity:1;inset:0}.e3 #g div{position:absolute;width:180px;height:180px;background:var(--t)}
+.e3 h1 span{display:flex;gap:6px;margin-bottom:10px;letter-spacing:0}.e3 h1 q{quotes:none;display:flex;align-items:center;justify-content:center;border-radius:10px;position:relative;overflow:hidden;background:var(--t);color:var(--f)}
+.e3 h1 q.y{background:#0f1a30;color:#fff}.crema.e3 h1 q{background:#0f2b5c;color:#fff}.crema.e3 h1 q.y{background:#fff;color:#0f1a30}.crema.e3 h1 q.i{background:#892ca0;color:#fff}.crema.e3 h1 q.b{background:#f0b43c;color:#0f1a30}.crema.e3 h1 q.z{background:none}.azul.e3 h1 q.y{background:#4b7fd6}.e3 h1 q.i{background:var(--v);color:var(--f)}.e3 h1 q.b{background:#f0b43c;color:#0f1a30}.e3 h1 q.z{background:none}.e3 h1 q:not(.z):after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:#0003}
+</style></head><body><div id="g"></div><svg viewBox="0 0 1080 1920" fill="none"><defs><mask id="m"><path id="pm" stroke="#fff" stroke-width="60"/></mask></defs><path id="pt" stroke-width="12" stroke-linecap="round" stroke-dasharray="1 30" mask="url(#m)"/></svg>
+<div id="k"><em></em><span></span><u></u></div><main><h1></h1><div id="d"></div><div id="n"></div></main><img id="l"><div id="o"></div>
+<svg id="c" viewBox="0 0 32 40" style="height:auto;inset:auto"><path d="M3 2 L3 31 L10.5 24.5 L15.5 36 L21 33.5 L16 22.5 L26 22 Z" fill="#fff" stroke="#0f1a30" stroke-width="2.6" stroke-linejoin="round"/></svg><img id="ic"><script>
+const $=s=>document.querySelector(s),cl=x=>Math.max(0,Math.min(1,x)),sal=x=>1-Math.pow(1-cl(x),3),sua=x=>(x=cl(x),x*x*(3-2*x)),pop=x=>(x=cl(x),1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2));
+let fin;
+window.poner=P=>{const E=P.estilo||1;document.body.className=P.tema+' e'+E;window.P=P;$('#ic').style.display=E===2?'':'none';$('#k em').textContent=P.seccion;$('#k span').textContent=P.fecha;
+$('h1').innerHTML=P.titulo.split('|').map(l=>'<span>'+l.replace(/\*(.+?)\*/g,'<b><s></s>$1</b>').replace(/_(.+?)_/g,'<i>$1</i>')+'</span>').join('');
+$('#d').textContent=P.detalle;$('#n').textContent='— '+P.nota;$('#l').src=`../assets/logo/ierlip-logo-${P.tema==='crema'?'color':'claro'}.png`;
+if(E===3)tablero(P);else for(const e of $('h1').children){let s=P.max||(E===2?160:176);do e.style.fontSize=(s-=2)+'px';while(e.offsetWidth>928)}
+if(document.fonts.check("900 40px M")&&$("main").scrollHeight>$("main").clientHeight)throw Error('No entra el texto');
+if(E===3)return;const r=$('h1 b').getBoundingClientRect();fin=[r.right-70,r.bottom-50];
+// El camino entra por arriba, serpentea por detrás y termina en el dato resaltado; después sigue hasta el logo.
+const [x,y]=fin,a=`M-40 120 C 300 60 520 250 820 170 S 1130 480 960 ${y-330} S 620 ${y-190} 1010 ${y-150} S ${x+60} ${y-40} ${x} ${y}`,b=` C ${x+90} ${y+20} 1064 ${y+40} 1046 ${y+190} S 1010 1290 900 1370 S 700 1560 560 1480`;
+$('#pm').setAttribute('d',a);window.L1=$('#pm').getTotalLength();$('#pm').setAttribute('d',a+b);window.L=$('#pm').getTotalLength();$('#pt').setAttribute('d',a+b);$('#pt').style.stroke='var(--n)';
+if(E===2){const w='M-160 1475 C 60 1475 130 1370 330 1380 S 560 1510 760 1465 S 1000 1370 1240 1400';$('#pm').setAttribute('d',w);$('#pt').setAttribute('d',w);L1=L=$('#pm').getTotalLength();$('#ic').src='../assets/iconos-3d/web/'+P.iconos[0]+'.webp';$('#l').style.top='1510px';$('#l').style.left='76px'}};
+const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+window.tablero=P=>{const ls=P.titulo.split('|'),w=Math.min(...ls.map(l=>{const x=l.replace(/[*_]/g,''),e=x.split(' ').length-1;return (928-6*(x.length-1))/(x.length-e+.4*e)})),h=Math.min(w*1.4,190);let k=0;
+$('h1').innerHTML=ls.map((l,f)=>{let m='',c=0;return '<span>'+[...l].map(x=>{if(x==='*'||x==='_'){const v=x==='*'?'b':'i';m=m?'':v;return ''}c++;return `<q data-x="${x}" data-f="${f}" data-c="${c}" class="${x===' '?'z':m||((f+c)%2?'y':'')}" style="width:${x===' '?w*.4:w}px;height:${h}px;font-size:${Math.min(w*.86,h*.72)}px"></q>`}).join('')+'</span>'}).join('');
+$('#g').innerHTML='';for(let a=0;a<11;a++)for(let b=0;b<6;b++)if((a+b)%2){const d=document.createElement('div');d.style.left=b*180+'px';d.style.top=a*180+'px';d.dataset.s=a+b;$('#g').append(d)}};
+const ap=t=>{for(const [s,h] of [['#d',2.75],['#n',3.4],['#l',3.8]]){const p=sal((t-h)/.4);$(s).style.opacity=p;$(s).style.transform=`translateY(${(1-p)*30}px)`}};
+const ir3=t=>{$('#k u').style.transform=`scaleX(${sal(t/.7)})`;for(const e of document.querySelectorAll('h1 q')){if(e.dataset.x===' ')continue;const f=+e.dataset.f,c=+e.dataset.c,fin=.75+f*.45+c*.06,paso=Math.floor(t/.07),q=t<fin;e.textContent=q?AB[(paso*7+c*11+f*5)%36]:e.dataset.x.toUpperCase();
+const y=q?Math.abs(Math.cos(t/.07*Math.PI)):1,am=e.classList.contains('b')?Math.sin(Math.PI*cl((t-2.35-c*.04)/.3)):0;e.style.transform=`scaleY(${.25+.75*y}) translateY(${-22*am}px)`}
+for(const d of $('#g').children)d.style.opacity=.035+.06*Math.pow(Math.max(0,Math.sin(t*2.1-d.dataset.s*.55)),2);ap(t)};
+const ir2=t=>{const v=sua((t-.4)/1.9),z=sua((t-4.4)/1.3),d=v*L1*.665+z*0,q=$('#pm').getPointAtLength(d),i=t<4.55?0:1,g=cl((t-4.4)/.3),e=Math.abs(Math.cos(Math.PI*g));const s=P.iconos[i];if(!$('#ic').src.endsWith(s+'.webp'))$('#ic').src='../assets/iconos-3d/web/'+s+'.webp';
+$('#pm').style.strokeDasharray=`${sua((t-.3)/2)*L} ${L+99}`;const salto=v<1?Math.abs(Math.sin(v*Math.PI*4))*46:Math.abs(Math.sin((t-2.3)*2))*10;$('#ic').style.transform=`translate(${q.x-105}px,${q.y-190-salto}px) scaleX(${.04+.96*e}) rotate(${v<1?Math.sin(v*Math.PI*8)*9:Math.sin(t*2)*3}deg)`;$('#g').style.transform=`translate(${-t*72/3.5}px,0)`};
+// Tiempos en segundos: 0-0.9 título, 0.6-2.2 el cursor recorre el camino, 2.25 clic y se pinta el dato, 2.7 detalle, 3.4 nota, 7 fin.
+window.ir=t=>{if(P.estilo===3)return ir3(t);const sp=[...$('h1').children];sp.forEach((e,i)=>{const p=pop((t-.05-i*.22)/.35);e.style.opacity=cl((t-.05-i*.22)/.12);e.style.transform=`translateY(${(1-p)*70}px)`});
+const c=(t-2.25);if(P.estilo===2)ir2(t);$('h1 b s').style.transform=`scaleX(${sal(c/.25)})`;$('h1 b').style.color=c>.14?'#0f1a30':'';$('h1 b').style.transform=`scale(${1+.045*Math.sin(Math.PI*cl(c/.4))})`;
+$('#k u').style.transform=`scaleX(${sal(t/.7)})`;
+for(const [s,h] of [['#d',2.75],['#n',3.4],['#l',3.8]]){const p=sal((t-h)/.4);$(s).style.opacity=p;$(s).style.transform=`translateY(${(1-p)*30}px)`}
+if(P.estilo===2)return;const a=sua((t-.5)/1.65)*L1,z=sua((t-2.9)/2.3)*(L-L1),d=a+z;$('#pm').style.strokeDasharray=`${d} ${L+99}`;$('#pt').style.strokeDashoffset=-t*30;$('#pt').style.opacity=.85;
+const q=$('#pm').getPointAtLength(d),esc=1-.2*Math.sin(Math.PI*cl((t-2.12)/.26)),fl=t>5.2?Math.sin((t-5.2)*3)*9:0;$('#c').style.transform=`translate(${q.x}px,${q.y+fl}px) scale(${esc})`;$('#c').style.transformOrigin='0 0';
+const o=cl(c/.5);$('#o').style.cssText=`left:${fin[0]-80}px;top:${fin[1]-80}px;opacity:${c>0?1-o:0};transform:scale(${.2+1.4*o})`;
+$('#g').style.transform=`translate(${t*60/3.5}px,${t*60/3.5}px)`}</script></body></html>

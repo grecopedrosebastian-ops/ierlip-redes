@@ -60,7 +60,7 @@ ALCANCES = {"todo": {"placa1", "placa2", "reel"}, "placas": {"placa1", "placa2"}
 
 
 def rotulo(p):
-    return "Placa" if p["tipo"] == "imagen" else NOMBRES[p["id"]]
+    return "Placa" if p["tipo"] == "imagen" else "Placa animada" if p.get("novedad") else NOMBRES[p["id"]]
 
 
 _spec = importlib.util.spec_from_file_location("tg", ROOT / "scripts" / "enviar-telegram.py")
@@ -209,6 +209,12 @@ def armar(fecha):
         archivo = "reel/reel-ig.mp4" if ig.exists() else "reel/reel.mp4"
         piezas.append({"id": "reel", "tipo": "reel", "archivos": [archivo], "caption": caption, "hora": hora,
                        "estado": "pendiente", "redes": {}})
+        if meta.get("tipo") == "novedad":
+            piezas[-1]["novedad"] = True
+        portada = SALIDA / "reel" / "portada.jpg"
+        if portada.exists():
+            shutil.copy(portada, base / "reel" / "portada.jpg")
+            piezas[-1]["portada"] = "reel/portada.jpg"
     if not piezas:
         sys.exit("No hay piezas para la cola")
     m = {"fecha": fecha, "aprobacion": None, "piezas": piezas, "mensaje_id": None}
@@ -412,10 +418,11 @@ def instagram(pieza, fecha, d):
     if pieza["tipo"] == "reel":
         # Igual que las imágenes: Instagram baja el video desde la URL pública de la rama `publicar`.
         # (La subida "resumable" a rupload.facebook.com respondía 400 con el token de Instagram.)
+        # Portada: la imagen propia si hay; si no, el cuadro a los 2,5 s, con el gancho ya escrito.
+        tapa = ({"cover_url": url_publica(fecha, pieza["portada"])} if pieza.get("portada")
+                else {"thumb_offset": str(int(pieza.get("portada_ms", 2500)))})
         c = graph("POST", f"{ig}/media", {"media_type": "REELS", "video_url": url_publica(fecha, pieza["archivos"][0]),
-                                          "caption": cap, "share_to_feed": "true",
-                                          # Portada: el cuadro a los 2,5 s, con el gancho ya escrito (el primero es papel vacío).
-                                          "thumb_offset": str(int(pieza.get("portada_ms", 2500)))})
+                                          "caption": cap, "share_to_feed": "true", **tapa})
         esperar_contenedor(c["id"], 15)
         cid = c["id"]
     elif pieza["tipo"] == "carrusel":

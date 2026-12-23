@@ -13,6 +13,7 @@
     "@fontsource/montserrat": "^5.0.0",
     "@fontsource/patrick-hand": "^5.0.0",
     "@fontsource/source-serif-4": "^5.0.0",
-    "playwright": "^1.47.0"
+    "playwright": "^1.47.0",
+    "three": "^0.188.0"
   }
 }
