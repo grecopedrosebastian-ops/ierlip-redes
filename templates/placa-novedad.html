@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="es-AR"><head><meta charset="utf-8"><title>Placa novedad 2027</title><style>
+/* Placa diaria de novedades: mismo estilo que portada-2027, en 4:5. Todo a 76 px de los bordes: la grilla 3:4 recorta 34 px por lado. */
+@font-face{font-family:M;font-weight:900;src:url(../node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:M;font-weight:600;src:url(../node_modules/@fontsource/montserrat/files/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:P;src:url(../node_modules/@fontsource/patrick-hand/files/patrick-hand-latin-400-normal.woff2)}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1350px;overflow:hidden;font-family:M;background:var(--f);color:var(--t)}
+.crema{--f:#ece7da;--t:#0f1a30;--v:#892ca0;--n:#b4530a}.azul{--f:#0f2b5c;--t:#fff;--v:#dca6ec;--n:#f0b43c}.violeta{--f:#7a2590;--t:#fff;--v:#f3d3ff;--n:#ffd27a}
+#k{position:absolute;top:76px;left:76px;right:76px;display:flex;justify-content:space-between;font-weight:900;font-size:34px;letter-spacing:.06em;text-transform:uppercase;border-bottom:5px solid var(--t);padding-bottom:22px}#k em{font-style:normal;color:var(--v)}
+main{position:absolute;inset:180px 76px 200px;display:flex;flex-direction:column;justify-content:center;gap:34px}
+h1{font-weight:900;line-height:1.08;text-transform:uppercase;letter-spacing:-.03em}
+h1 span{display:block;width:max-content;white-space:nowrap}h1 i{font-style:normal;color:var(--v)}h1 b{display:block;width:fit-content;background:#f0b43c;color:#0f1a30;padding:4px 24px 8px;margin:12px 0 0 -8px}
+#d{font-weight:600;font-size:42px;line-height:1.35}#n{font:58px/1.1 P;color:var(--n)}#l{position:absolute;right:76px;bottom:76px;height:84px}
+</style></head><body><div id="k"><em></em><span></span></div><main><h1></h1><div id="d"></div><div id="n"></div></main><img id="l"><script>
+window.poner=P=>{const $=s=>document.querySelector(s);document.body.className=P.tema;$('#k em').textContent=P.seccion;$('#k span').textContent=P.fecha;
+$('h1').innerHTML=P.titulo.split('|').map(l=>'<span>'+l.replace(/\*(.+?)\*/g,'<b>$1</b>').replace(/_(.+?)_/g,'<i>$1</i>')+'</span>').join('');
+$('#d').textContent=P.detalle;$('#n').textContent='— '+P.nota;$('#l').src=`../assets/logo/ierlip-logo-${P.tema==='crema'?'color':'claro'}.png`;
+for(const e of $('h1').children){let s=P.max||170;do e.style.fontSize=(s-=2)+'px';while(e.offsetWidth>928)}
+if($('main').scrollHeight>$('main').clientHeight)throw Error('No entra el texto')}</script></body></html>

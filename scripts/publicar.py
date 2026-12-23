@@ -51,10 +51,17 @@ RECORDATORIO = dt.time(15, 0)    # si sigue sin OK, se vuelven a mandar los boto
 # Con "nada" en los botones (o /publicar nada) no sale nada. PUBLICAR_AUTO=0 lo apaga.
 AUTO = dt.time(18, 0)
 AUTO_ACTIVO = os.environ.get("PUBLICAR_AUTO", "1").strip() not in ("0", "")
+# Las placas de novedades traen su propia hora en meta.json ("auto_hora": "11:30"): un vencimiento a las 18 ya no sirve.
 ESPACIO = dt.timedelta(minutes=3)  # entre una publicación y otra
 PRUEBA = os.environ.get("PUBLICAR_PRUEBA", "").strip() not in ("", "0")
 NOMBRES = {"placa1": "Carrusel", "placa2": "Carrusel 2", "reel": "Reel"}
 ALCANCES = {"todo": {"placa1", "placa2", "reel"}, "placas": {"placa1", "placa2"}, "reel": {"reel"}, "nada": set()}
+
+
+
+def rotulo(p):
+    return "Placa" if p["tipo"] == "imagen" else NOMBRES[p["id"]]
+
 
 _spec = importlib.util.spec_from_file_location("tg", ROOT / "scripts" / "enviar-telegram.py")
 tg = importlib.util.module_from_spec(_spec)
@@ -205,6 +212,8 @@ def armar(fecha):
     if not piezas:
         sys.exit("No hay piezas para la cola")
     m = {"fecha": fecha, "aprobacion": None, "piezas": piezas, "mensaje_id": None}
+    if meta.get("auto_hora"):
+        m["auto_hora"] = meta["auto_hora"]
     # Se borran las carpetas de más de 10 días para que la rama no crezca.
     limite = (dt.date.fromisoformat(fecha) - dt.timedelta(days=10)).isoformat()
     for vieja in (d / "cola").iterdir():
@@ -225,16 +234,21 @@ def armar(fecha):
 DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
 
 
+def hora_auto(m):
+    return dt.time.fromisoformat(m["auto_hora"]) if m.get("auto_hora") else AUTO
+
+
 def mandar_botones(m, recordatorio=False):
-    lineas = [f"• {NOMBRES[p['id']]}: {p['hora']}" for p in m["piezas"] if p["estado"] == "pendiente"]
+    lineas = [f"• {rotulo(p)}: {p['hora']}" for p in m["piezas"] if p["estado"] == "pendiente"]
     redes = "Instagram y Facebook" if os.environ.get("FB_PAGE_ID", "").strip() else "Instagram"
     dia = dt.date.fromisoformat(m["fecha"])
     cuando = f"{DIAS[dia.weekday()]} {dia.day}/{dia.month}"
     titulo = (f"⏰ RECORDATORIO: todavía no autorizaste lo del {cuando}" if recordatorio
               else f"📤 ¿PUBLICO LO DEL {cuando.upper()}?")
     texto = (titulo + "\n(lo que te llegó con el paquete)\n" + "\n".join(lineas) +
-             f"\n\nSale solo en {redes} a esa hora (si ya pasó, enseguida). Sin tu OK no se publica nada; "
-             "lo que no apruebes antes de las 23:00 queda sin publicar.")
+             f"\n\nSale en {redes} a esa hora (si ya pasó, enseguida). " +
+             (f"Si no contestás, lo publico igual a las {hora_auto(m):%H:%M}. Para frenarlo, tocá No publicar."
+              if AUTO_ACTIVO else "Sin tu OK no se publica nada."))
     f = m["fecha"]
     filas = [[{"text": "✅ Publicar", "callback_data": f"pub:{f}:todo"}]]
     if len(m["piezas"]) > 1:
@@ -296,7 +310,7 @@ def registrar(d, m, alcance, callback_id=None):
             tg.api("editMessageReplyMarkup", {"message_id": m["mensaje_id"], "reply_markup": json.dumps({"inline_keyboard": []})})
         except SystemExit:
             pass
-    aprobadas = [f"{NOMBRES[p['id']]} a las {p['hora']}" for p in m["piezas"] if p["estado"] == "aprobada"]
+    aprobadas = [f"{rotulo(p)} a las {p['hora']}" for p in m["piezas"] if p["estado"] == "aprobada"]
     if aprobadas:
         tg.texto("👍 Anotado. Publico: " + ", ".join(aprobadas) + ". Te aviso con el link de cada una.")
     else:
@@ -478,10 +492,10 @@ def publicar_pieza(d, m, pieza):
     guardar(d, f"cola: {pieza['id']} {pieza['estado']} ({m['fecha']})")
     links = " · ".join(f"{n.capitalize()}: {pieza['redes'][n].get('link') or 'publicado'}" for n in hechas)
     if hechas and (pieza["estado"] == "publicada" or not errores):
-        tg.texto(f"✅ Publicado{' (prueba)' if PRUEBA else ''}: {NOMBRES[pieza['id']]}. {links}")
+        tg.texto(f"✅ Publicado{' (prueba)' if PRUEBA else ''}: {rotulo(pieza)}. {links}")
     if errores:
         if pieza["estado"] == "error":
-            tg.texto(f"❌ No pude publicar {NOMBRES[pieza['id']]} ({'; '.join(errores)}). "
+            tg.texto(f"❌ No pude publicar {rotulo(pieza)} ({'; '.join(errores)}). "
                      "Subila a mano desde el archivo que te mandé.")
         else:
             log("Error, se reintenta:", errores)
@@ -529,7 +543,7 @@ def correr(fecha, presupuesto_min=330):
             return
         t = ahora()
         cierre = dt.datetime.combine(dt.date.fromisoformat(fecha), CIERRE, ART)
-        auto = dt.datetime.combine(dt.date.fromisoformat(fecha), AUTO, ART)
+        auto = dt.datetime.combine(dt.date.fromisoformat(fecha), hora_auto(m), ART)
         if not m.get("aprobacion") and AUTO_ACTIVO and auto <= t < cierre:
             tg.texto(f"⏰ No hubo respuesta para el paquete del {fecha}: lo publico igual, como acordamos.")
             registrar(d, m, "todo")

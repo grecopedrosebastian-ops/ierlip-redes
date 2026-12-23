@@ -1,0 +1,69 @@
+[
+ {
+  "nombre": "2026-12-26-hoy-te-paso-todo",
+  "tema": "crema",
+  "titulo": "“Hoy te|_paso_|*todo”*",
+  "nota": "cuando le escribís a tu contador"
+ },
+ {
+  "nombre": "2026-12-27-recategorizacion-automatica",
+  "tema": "azul",
+  "titulo": "Re|_cate_|gori|_zación_|*¿Se hace sola?*",
+  "nota": "te lo responde el contador",
+  "max": 236
+ },
+ {
+  "nombre": "2026-12-28-inocentes",
+  "tema": "crema",
+  "titulo": "3 _mentiras_|sobre el|*monotributo*",
+  "nota": "que la inocencia te valga"
+ },
+ {
+  "nombre": "2026-12-29-atajo-12-meses",
+  "tema": "violeta",
+  "titulo": "El atajo|para sumar|*12 meses*",
+  "nota": "te lo cuenta el contador"
+ },
+ {
+  "nombre": "2026-12-30-misma-cuenta",
+  "tema": "crema",
+  "titulo": "Negocio|y casa en|la _misma_|*cuenta*",
+  "nota": "¿te suena?"
+ },
+ {
+  "nombre": "2027-01-02-tres-de-la-manana",
+  "tema": "azul",
+  "titulo": "_Monotributista_|a las|*3 a. m.*",
+  "nota": "historia de una noche larga"
+ },
+ {
+  "nombre": "2027-01-03-no-es-solo-facturar",
+  "tema": "crema",
+  "titulo": "Tu categoría|_no es solo_|*lo que*|*facturás*",
+  "nota": "te lo cuenta el contador"
+ },
+ {
+  "nombre": "2027-01-04-dos-clics",
+  "tema": "violeta",
+  "titulo": "“El|_monotributo_|son|*dos clics”*",
+  "nota": "dijo mi primo"
+ },
+ {
+  "nombre": "2027-01-05-si-no-hago-nada",
+  "tema": "crema",
+  "titulo": "¿Y si|_no me_|*recategorizo?*",
+  "nota": "te lo responde el contador"
+ },
+ {
+  "nombre": "2027-01-06-reyes",
+  "tema": "azul",
+  "titulo": "Carta a|_los Reyes_|de un|*monotributista*",
+  "nota": "6 de enero"
+ },
+ {
+  "nombre": "tutorial-tope-categoria",
+  "tema": "crema",
+  "titulo": "¿Cuál es|_el tope_|de tu|*categoría?*",
+  "nota": "paso a paso, sin clave"
+ }
+]

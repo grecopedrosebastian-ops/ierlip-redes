@@ -94,6 +94,11 @@ Cambios hechos el 22 y el 27/10, **solo en la copia local, sin push**:
 - El paquete diario llega con los botones "¿Publico el paquete de hoy?" (o `/publicar todo|placas|reel|nada`). Con el OK, `scripts/publicar.py` lo sube a Instagram (y a Facebook si está `FB_PAGE_ID`) por la API de Meta, cada pieza a su hora. **Desde el 17/12 (pedido de Seba): si a las 18:00 no respondió, se publica todo igual**; solo "nada" frena la publicación (`PUBLICAR_AUTO=0` lo apaga). Los reels van también a TikTok por Metricool (tarea local `ierlip-tiktok-metricool`), salvo los descartados.
 - Las piezas quedan en la rama `publicar` (`cola/<fecha>/`); el repo tiene que seguir público. Secretos: `META_ACCESS_TOKEN`, `IG_USER_ID`, `FB_PAGE_ID`. Configuración y límites: `docs/publicar-meta.md`. Reemplaza a Metricool (se terminó el plan gratis).
 
+## Placa diaria de novedades (`.github/workflows/placa-diaria.yml`, desde el 24/12/2026)
+- Una placa 4:5 por día para Instagram, con el estilo de las portadas 2027 y lo más relevante del día (vencimiento, ARCA, ARBA, AGIP). Skill `.claude/skills/placa-diaria`; `templates/placa-novedad.html` + `node scripts/placa-novedad.mjs <spec.json> <salida.jpg|png>`.
+- Llega por Telegram la noche anterior; a las 9:00 llegan los botones. Si Seba no contesta, **sale igual a las 11:30** (pedido del 22/12); solo "No publicar" la frena. El fondo cambia cada día (crema, azul, violeta). Publica `publicar.yml` por la API de Instagram: no usa el cupo de 20 de Metricool ni va a Facebook.
+- `paquete-diario.yml` sigue en pausa: los dos usan la misma cola por fecha, así que no pueden correr juntos.
+
 ## Informes mensuales y publicidad (desde el 1/12/2026)
 - Servicios: Informe Mensual para monotributistas ($15.000 por mes) e Informe Parcial para RI y empresas ($25.000 por mes, llega el 26). El alta es sin cargo.
 - Dos videos de 1080×1920 con la voz "Franco" de ElevenLabs y su fuente para regenerarlos, en `informes/`.

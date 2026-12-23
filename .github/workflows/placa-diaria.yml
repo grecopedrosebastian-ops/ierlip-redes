@@ -1,0 +1,129 @@
+# Placa diaria de novedades para Instagram (vencimientos, ARCA, ARBA y AGIP), con el estilo de las portadas 2027.
+# Se arma la noche anterior y llega por Telegram; a las 9:00 llegan los botones. Si Seba no contesta, sale a las 11:30.
+# Skill: .claude/skills/placa-diaria · Publica: publicar.yml (API de Instagram, no usa el cupo de Metricool).
+name: Placa diaria de novedades
+
+on:
+  schedule:
+    - cron: "7 22 * * *"    # 19:07 en Buenos Aires, para el día siguiente
+    - cron: "37 4 * * *"    # respaldos: si la placa ya está armada, no hacen nada
+    - cron: "7 11 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: placa-diaria
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # state/placas-novedad.json y la rama publicar
+  actions: write    # lanzar publicar.yml
+  id-token: write   # requerido por claude-code-action
+
+jobs:
+  placa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      TELEGRAM_THREAD_ID: ${{ secrets.TELEGRAM_THREAD_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Fecha de la placa: si corre después del mediodía, es para mañana; si corre a la mañana (atrasado), para hoy.
+      # Desde el 17/12: si el de hoy no se armó (la corrida de anoche salió tarde o falló) y son antes de las 17, va el de
+      # hoy. Si el paquete de esa fecha ya está en la cola (corrida repetida), no se arma de nuevo.
+      - name: Fecha de la placa
+        run: |
+          hoy="$(TZ=America/Argentina/Buenos_Aires date +%F)"; hora="$(TZ=America/Argentina/Buenos_Aires date +%H)"
+          manana="$(TZ=America/Argentina/Buenos_Aires date -d tomorrow +%F)"
+          git fetch -q --depth=1 origin publicar || true
+          existe() { git cat-file -e "origin/publicar:cola/$1/manifiesto.json" 2>/dev/null; }
+          if [ "$hora" -lt 12 ]; then f="$hoy"
+          elif [ "$hora" -lt 17 ] && ! existe "$hoy"; then f="$hoy"
+          else f="$manana"; fi
+          if [ "${{ github.event_name }}" = "schedule" ] && existe "$f"; then
+            echo "El paquete del $f ya está armado: no hago nada."; echo "SALTAR=1" >> "$GITHUB_ENV"
+          fi
+          echo "FECHA_PAQUETE=$f" >> "$GITHUB_ENV"
+          echo "Paquete para el $f"
+
+      - name: Preparar render
+        if: env.SALTAR != '1'
+        run: |
+          npm ci
+          for i in 1 2 3; do
+            npx playwright install --with-deps chromium && break
+            [ "$i" = 3 ] && exit 1
+            echo "Falló la instalación (intento $i), reintento en 60 s"; sleep 60; sudo apt-get update -q || true
+          done
+          pip install -q pillow
+
+      - name: Preparar la clave de Claude
+        if: env.SALTAR != '1'
+        env:
+          CLAVE: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          limpia="$(printf '%s' "$CLAVE" | tr -d '[:space:]')"
+          echo "::add-mask::$limpia"
+          echo "CLAVE_CLAUDE=$limpia" >> "$GITHUB_ENV"
+          mkdir -p bot/salida/placa1
+
+      - name: Claude arma la placa
+        if: env.SALTAR != '1'
+        uses: anthropics/claude-code-action@v1
+        env:
+          TELEGRAM_BOT_TOKEN: ""
+          TELEGRAM_CHAT_ID: ""
+          TELEGRAM_THREAD_ID: ""
+        with:
+          claude_code_oauth_token: ${{ env.CLAVE_CLAUDE }}
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: "/placa-diaria ${{ env.FECHA_PAQUETE }}"
+          claude_args: >-
+            --model ${{ vars.CLAUDE_MODEL || 'claude-opus-5-5' }}
+            --max-turns 80
+            --allowedTools "Skill,Bash,Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
+
+      - name: Renderizar y controlar
+        if: env.SALTAR != '1'
+        run: |
+          node scripts/placa-novedad.mjs bot/salida/placa1/spec.json bot/salida/placa1/pieza.png
+          python3 -c "import json; m=json.load(open('bot/salida/meta.json')); assert m['auto_hora'] == '11:30' and m['resumen']['placa1'] and m['sources']"
+          test -s bot/salida/placa1/texto.txt
+
+      - name: Mandar por Telegram
+        if: env.SALTAR != '1'
+        run: python3 scripts/bot/telegram_bot.py novedad
+
+      # Deja las piezas en la rama publicar y manda los botones "¿Publico?". Sin el OK de Seba no sale nada.
+      - name: Preparar la publicación (espera tu OK)
+        if: env.SALTAR != '1'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "ierlip-redes-bot"
+          git config user.email "actions@users.noreply.github.com"
+          fecha="$FECHA_PAQUETE"
+          python3 scripts/publicar.py armar "$fecha"
+          curl -s -X POST -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json"             "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/publicar.yml/dispatches"             -d "{\"ref\":\"${GITHUB_REF_NAME}\",\"inputs\":{\"fecha\":\"$fecha\"}}"
+
+      - name: Guardar lo usado
+        if: env.SALTAR != '1'
+        run: |
+          git config user.name "ierlip-redes-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state/placas-novedad.json
+          if git diff --cached --quiet; then echo "sin cambios"; else
+            git commit -m "placa-diaria: temas usados"
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Avisar el error por Telegram
+        if: failure()
+        run: python3 scripts/bot/telegram_bot.py texto "❌ No pude armar la placa de novedades. Revisá Actions en el repo ierlip-redes."
