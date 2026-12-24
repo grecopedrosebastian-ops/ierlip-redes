@@ -13,6 +13,14 @@
       "ruiditos": "clasico",
       "titulo": "Certificado digital de ingresos con QR para el personal de casas particulares",
       "norma": "RG 5936/2026"
+    },
+    {
+      "fecha": "2026-12-25",
+      "tema": "violeta",
+      "estilo": 2,
+      "ruiditos": "madera",
+      "titulo": "Bienes Personales: se toman los bienes que tenés al 31/12 (país y exterior)",
+      "norma": "Ley 23.966 (Bienes Personales)"
     }
   ]
 }
