@@ -1,0 +1,21 @@
+{
+  "fecha": "2026-12-25",
+  "aprobacion": null,
+  "piezas": [
+    {
+      "id": "reel",
+      "tipo": "reel",
+      "archivos": [
+        "reel/reel.mp4"
+      ],
+      "caption": "📸 Bienes Personales: la foto es la del 31 de diciembre\nEl impuesto mira los bienes que tenés al 31/12 de cada año, en el país y en el exterior.\nSe paga solo por la parte que supera el monto mínimo vigente para ese período.\nPor eso lo que pase en estos últimos días del año también cuenta. Si tenés dudas sobre tu caso, escribinos.\n¿Sabías que el impuesto se calcula con lo que tenés esa noche y no con el promedio del año? 👇\n#estudioierlip #bienespersonales #ARCA #impuestos #contador #finDeAño",
+      "hora": "09:00",
+      "estado": "pendiente",
+      "redes": {},
+      "novedad": true,
+      "portada": "reel/portada.jpg"
+    }
+  ],
+  "mensaje_id": null,
+  "auto_hora": "11:30"
+}
