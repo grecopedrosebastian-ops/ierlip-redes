@@ -21,6 +21,14 @@
       "ruiditos": "madera",
       "titulo": "Bienes Personales: se toman los bienes que tenés al 31/12 (país y exterior)",
       "norma": "Ley 23.966 (Bienes Personales)"
+    },
+    {
+      "fecha": "2026-12-26",
+      "tema": "azul",
+      "estilo": 8,
+      "ruiditos": "digital",
+      "titulo": "Feria fiscal desde el 27: micro y pequeñas empresas pueden pasar el IVA de diciembre a febrero",
+      "norma": "RG 5437/2023"
     }
   ]
 }
