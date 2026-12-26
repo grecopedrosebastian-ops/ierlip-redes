@@ -16,6 +16,7 @@
       "portada": "reel/portada.jpg"
     }
   ],
-  "mensaje_id": null,
-  "auto_hora": "11:30"
+  "mensaje_id": 1241,
+  "auto_hora": "11:30",
+  "recordatorio": false
 }
