@@ -1,6 +1,9 @@
 {
   "fecha": "2026-12-26",
-  "aprobacion": null,
+  "aprobacion": {
+    "alcance": "todo",
+    "hora": "2026-12-26T09:15-03:00"
+  },
   "piezas": [
     {
       "id": "reel",
@@ -10,7 +13,7 @@
       ],
       "caption": "🗓️ Feria fiscal de verano: se puede pedir desde el domingo 27/12\nSi tu empresa está inscripta como micro o pequeña, podés optar por pasar a febrero la declaración jurada y el saldo del IVA de diciembre (y de Ganancias, si tu ejercicio cerró en agosto).\nEn enero igual pagás un pago a cuenta, que calcula ARCA. Se pide con clave fiscal (Formulario 1239) y la opción es definitiva: no se puede anular ni rectificar (RG 5437/2023).\nOjo: no corre para el Monotributo, autónomos ni cargas sociales, y necesitás tener presentadas las declaraciones juradas anteriores de IVA y de Ganancias.\n¿Este año la vas a usar o preferís cerrar enero al día? 👇\n#estudioierlip #feriafiscal #IVA #pymes #impuestos #ARCA",
       "hora": "09:00",
-      "estado": "pendiente",
+      "estado": "aprobada",
       "redes": {},
       "novedad": true,
       "portada": "reel/portada.jpg"
