@@ -37,6 +37,14 @@
       "ruiditos": "burbuja",
       "titulo": "SiRADIG: las deducciones 2026 se cargan hasta el 31/03/2027",
       "norma": "F.572 Web (SiRADIG)"
+    },
+    {
+      "fecha": "2026-12-28",
+      "tema": "violeta",
+      "estilo": 7,
+      "ruiditos": "clasico",
+      "titulo": "Asueto del 24 y 31: ante ARCA quedan como días hábiles el 28, 29 y 30/12",
+      "norma": "Decreto 1512/2026"
     }
   ]
 }
