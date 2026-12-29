@@ -13,7 +13,7 @@
       ],
       "caption": "📅 Autónomos: los aportes de diciembre vencen el 5, 6 y 7 de enero\nSi sos autónomo, el pago de diciembre 2026 vence en la primera semana de enero, según cómo termine tu CUIT.\nCUIT terminado en 0, 1, 2 o 3: martes 5/1. En 4, 5 o 6: miércoles 6/1. En 7, 8 o 9: jueves 7/1.\nSi te vas de vacaciones, dejalo pago antes de irte, así no te corren intereses.\n¿Lo pagás antes de irte o lo dejás para la vuelta? 👇\n#estudioierlip #autonomos #aportes #vencimientos #ARCA",
       "hora": "09:00",
-      "estado": "aprobada",
+      "estado": "publicada",
       "redes": {
         "instagram": {
           "id": "18114667892362029",
@@ -21,7 +21,8 @@
         }
       },
       "novedad": true,
-      "portada": "reel/portada.jpg"
+      "portada": "reel/portada.jpg",
+      "intentos": 1
     }
   ],
   "mensaje_id": 1271,
