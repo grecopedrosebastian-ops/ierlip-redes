@@ -61,6 +61,14 @@
       "ruiditos": "digital",
       "titulo": "Multas formales de ARCA con montos actualizados por UVA desde el 1/1/2027 (25% menos para personas y pymes)",
       "norma": "RG 5942/2026"
+    },
+    {
+      "fecha": "2026-12-31",
+      "tema": "azul",
+      "estilo": 8,
+      "ruiditos": "burbuja",
+      "titulo": "ARBA: último día para pagar deudas de contado con 30% de reducción",
+      "norma": "RN ARBA 23/2026"
     }
   ]
 }
