@@ -13,7 +13,7 @@
       ],
       "caption": "⏰ Último día: deudas con ARBA con 30% menos pagando de contado\nSi tenés Inmobiliario, Patentes, Ingresos Brutos o Sellos atrasados en Provincia de Buenos Aires, hoy 31/12 es el último día para sacar la liquidación de pago único con la reducción del 30% (Resolución Normativa ARBA 23/2026).\nLa liquidación se saca en la web de ARBA y vence a los 5 días corridos de emitida. La reducción nunca puede bajar el capital de la deuda.\nSi es de un plan de pagos que se cayó, también puede entrar, con algunos límites.\n¿Tenés alguna deuda con ARBA que venís pateando? Contanos cuál 👇\n#estudioierlip #ARBA #ImpuestoInmobiliario #IngresosBrutos #Patentes #Contador",
       "hora": "09:00",
-      "estado": "aprobada",
+      "estado": "publicada",
       "redes": {
         "instagram": {
           "id": "17975072982015468",
@@ -21,7 +21,8 @@
         }
       },
       "novedad": true,
-      "portada": "reel/portada.jpg"
+      "portada": "reel/portada.jpg",
+      "intentos": 1
     }
   ],
   "mensaje_id": 1291,
