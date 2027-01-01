@@ -1,0 +1,21 @@
+{
+  "fecha": "2027-01-02",
+  "aprobacion": null,
+  "piezas": [
+    {
+      "id": "reel",
+      "tipo": "reel",
+      "archivos": [
+        "reel/reel.mp4"
+      ],
+      "caption": "🏠 Casas particulares: los aportes de diciembre vencen el lunes 11/1\nSi tenés personal de casas particulares, el pago obligatorio de aportes y contribuciones de diciembre (F.102/RT) vence el lunes 11 de enero, para todas las terminaciones de CUIT.\nEl pago voluntario (F.575/RT) vence el viernes 15/1.\nSi te vas de vacaciones, dejalo pagado antes y listo.\n¿Lo pagás vos o te lo recuerda alguien? 👇\n#estudioierlip #casasparticulares #vencimientos #ARCA #empleadores",
+      "hora": "09:00",
+      "estado": "pendiente",
+      "redes": {},
+      "novedad": true,
+      "portada": "reel/portada.jpg"
+    }
+  ],
+  "mensaje_id": null,
+  "auto_hora": "11:30"
+}
